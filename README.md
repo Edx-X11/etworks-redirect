@@ -5,8 +5,10 @@ Sends **etworks.xyz** and **www.etworks.xyz** to the portfolio at **https://madd
 It's a GitHub Pages site with a custom domain, so GitHub provides the HTTPS certificate. Any path is kept:
 `etworks.xyz/wiki/edx-quill.html` opens `maddie.etworks.xyz/wiki/edx-quill.html`.
 
-- `index.html` and `404.html`: the redirect, with a meta refresh for browsers without JavaScript.
-  A strict Content-Security-Policy allows only that one inline script, so the page loads nothing else.
+- `index.html` and `404.html`: a one-second loading screen with the E_DX logo, then the redirect
+  (instant for people who turn off animations; a meta refresh covers browsers without JavaScript).
+- `logo.png` and `favicon.png`: the E_DX blood-moon logo.
+    A strict Content-Security-Policy allows only that one inline script and this site's own images, so the page loads nothing else.
 - `CNAME`: the custom domain. GitHub also redirects `www.etworks.xyz` here.
 - The pages are `noindex` and point their canonical address at the portfolio, so search engines list the portfolio, not this.
 

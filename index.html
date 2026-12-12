@@ -2,18 +2,43 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZwxaxld5gwz+BqsKotEPquR9Wt9/bsQC9d/9SFiaPY='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-kNUND5Yu0FEgaBirzzzUx27xaql/6Yf/bp3G82Z8R9Y='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maddie/Matta (E_DX): moved to maddie.etworks.xyz</title>
+<title>Maddie/Matta (E_DX)</title>
 <meta name="description" content="Maddie/Matta (E_DX), software developer in Glasgow: portfolio, projects and wiki at maddie.etworks.xyz.">
 <meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#160c12">
 <link rel="canonical" href="https://maddie.etworks.xyz/">
-<meta http-equiv="refresh" content="0; url=https://maddie.etworks.xyz/">
-<script>location.replace("https://maddie.etworks.xyz" + location.pathname + location.search + location.hash);</script>
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;background:#160c12;color:#f1dfe3;font:1.1rem/1.6 system-ui,sans-serif;text-align:center}a{color:#e7a3ad}</style>
+<link rel="icon" href="/favicon.png">
+<meta http-equiv="refresh" content="2; url=https://maddie.etworks.xyz/">
+<style>:root{--night1:#160c12;--night3:#331a26;--deep:#c46b78;--rose:#e7a3ad;--ink:#f1dfe3;--fog:#9e8c99}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 42%,#2a1420 0%,var(--night1) 70%);color:var(--ink);
+  font:1rem/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif;text-align:center}
+main{display:grid;justify-items:center;gap:18px;padding:24px}
+.moon{width:132px;height:132px;border-radius:50%;box-shadow:0 0 0 1px var(--night3),0 0 48px 6px rgba(196,107,120,.35);
+  animation:rise .7s cubic-bezier(.2,.7,.2,1) both,glow 2.4s ease-in-out .7s infinite alternate}
+h1{margin:6px 0 0;font:600 1.9rem/1.1 Gelasio,Georgia,"Times New Roman",serif;letter-spacing:.01em;animation:fade .6s .15s both}
+h1 span{display:block;margin-top:6px;font:400 .8rem/1 "Anonymous Pro",Consolas,monospace;color:var(--rose);letter-spacing:.08em}
+.bar{width:180px;height:2px;border-radius:2px;background:var(--night3);overflow:hidden;animation:fade .4s .25s both}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--deep),var(--rose));transform-origin:left;animation:load 1.05s cubic-bezier(.4,0,.2,1) both}
+p{margin:0;color:var(--fog);font-size:.9rem;animation:fade .6s .35s both}
+a{color:var(--rose)}
+@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes glow{to{box-shadow:0 0 0 1px var(--night3),0 0 64px 12px rgba(231,163,173,.45)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 </head>
 <body>
-<p>Maddie/Matta (E_DX) lives at <a href="https://maddie.etworks.xyz/">maddie.etworks.xyz</a>. Taking you there now.</p>
+<main>
+  <img class="moon" src="/logo.png" width="132" height="132" alt="The E_DX logo: a blood moon">
+  <h1>Maddie/Matta<span>E_DX</span></h1>
+  <div class="bar" aria-hidden="true"><i></i></div>
+  <p role="status">Taking you to <a id="go" href="https://maddie.etworks.xyz/">maddie.etworks.xyz</a></p>
+</main>
+<script>var t="https://maddie.etworks.xyz"+location.pathname+location.search+location.hash;var q=matchMedia("(prefers-reduced-motion: reduce)").matches;document.getElementById("go").href=t;setTimeout(function(){location.replace(t)},q?0:1100);</script>
 </body>
 </html>
