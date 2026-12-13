@@ -2,53 +2,411 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-kNUND5Yu0FEgaBirzzzUx27xaql/6Yf/bp3G82Z8R9Y='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://*.workers.dev https://*.etworks.xyz; base-uri 'none'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maddie/Matta (E_DX)</title>
-<meta name="description" content="Maddie/Matta (E_DX), software developer in Glasgow: portfolio, projects and wiki at maddie.etworks.xyz.">
-<meta name="robots" content="noindex, follow">
+<title>etworks.xyz: software by Maddie/Matta (E_DX), Glasgow</title>
+<meta name="description" content="etworks.xyz is the software hub and directory of Maddie/Matta (E_DX, Edx-X11), a developer in Glasgow: EDX Quill, VideoRBI, RBI Archive, EDX Live Weather, E_DX Rose and more.">
+<meta name="author" content="Maddie/Matta (E_DX)">
 <meta name="theme-color" content="#160c12">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Maddie/Matta (E_DX)">
-<meta property="og:title" content="Maddie/Matta (E_DX): software developer">
-<meta property="og:description" content="Software developer in Glasgow. Desktop apps, command-line tools and VRChat world systems: EDX Quill, RBI Archive, EDX Live Weather and more.">
-<meta property="og:url" content="https://maddie.etworks.xyz/">
-<meta property="og:image" content="https://maddie.etworks.xyz/static/img/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Maddie/Matta, software developer in Glasgow, with the E_DX Rose colour strip">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://maddie.etworks.xyz/">
+<link rel="canonical" href="https://etworks.xyz/">
 <link rel="icon" href="/favicon.png">
-<meta http-equiv="refresh" content="2; url=https://maddie.etworks.xyz/">
-<style>:root{--night1:#160c12;--night3:#331a26;--deep:#c46b78;--rose:#e7a3ad;--ink:#f1dfe3;--fog:#9e8c99}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 42%,#2a1420 0%,var(--night1) 70%);color:var(--ink);
-  font:1rem/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif;text-align:center}
-main{display:grid;justify-items:center;gap:18px;padding:24px}
-.moon{width:132px;height:132px;border-radius:50%;box-shadow:0 0 0 1px var(--night3),0 0 48px 6px rgba(196,107,120,.35);
-  animation:rise .7s cubic-bezier(.2,.7,.2,1) both,glow 2.4s ease-in-out .7s infinite alternate}
-h1{margin:6px 0 0;font:600 1.9rem/1.1 Gelasio,Georgia,"Times New Roman",serif;letter-spacing:.01em;animation:fade .6s .15s both}
-h1 span{display:block;margin-top:6px;font:400 .8rem/1 "Anonymous Pro",Consolas,monospace;color:var(--rose);letter-spacing:.08em}
-.bar{width:180px;height:2px;border-radius:2px;background:var(--night3);overflow:hidden;animation:fade .4s .25s both}
-.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--deep),var(--rose));transform-origin:left;animation:load 1.05s cubic-bezier(.4,0,.2,1) both}
-p{margin:0;color:var(--fog);font-size:.9rem;animation:fade .6s .35s both}
-a{color:var(--rose)}
-@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
-@keyframes glow{to{box-shadow:0 0 0 1px var(--night3),0 0 64px 12px rgba(231,163,173,.45)}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<link rel="stylesheet" href="/styles.css">
+<link rel="preload" href="/fonts/Gelasio.woff" as="font" type="font/woff" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="etworks.xyz">
+<meta property="og:title" content="etworks.xyz: software by Maddie/Matta (E_DX)">
+<meta property="og:description" content="The software hub and directory of Maddie/Matta (E_DX), a developer in Glasgow.">
+<meta property="og:url" content="https://etworks.xyz/">
+<meta property="og:image" content="https://etworks.xyz/logo.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://etworks.xyz/#site",
+   "name": "etworks.xyz",
+   "url": "https://etworks.xyz/",
+   "description": "The software hub and directory of Maddie/Matta (E_DX), a developer in Glasgow.",
+   "author": {
+    "@id": "https://etworks.xyz/#me"
+   },
+   "publisher": {
+    "@id": "https://etworks.xyz/#me"
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://etworks.xyz/#me",
+   "name": "Maddie/Matta",
+   "alternateName": [
+    "Maddie",
+    "Matta",
+    "E_DX",
+    "Edx-X11"
+   ],
+   "jobTitle": "Software developer",
+   "email": "mailto:matt@etworks.xyz",
+   "url": "https://etworks.xyz/",
+   "image": "https://etworks.xyz/logo.png",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Glasgow",
+    "addressRegion": "Scotland",
+    "addressCountry": "GB"
+   },
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "ORCID",
+    "value": "0009-0005-7074-9329"
+   },
+   "sameAs": [
+    "https://orcid.org/0009-0005-7074-9329",
+    "https://github.com/Edx-X11",
+    "https://maddie.etworks.xyz/"
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://etworks.xyz/#directory",
+   "name": "Sites on etworks.xyz",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "WebSite",
+      "name": "Portfolio and wiki",
+      "description": "Who I am, case studies for every project, and the wiki with guides for each one.",
+      "url": "https://maddie.etworks.xyz/",
+      "codeRepository": "https://github.com/Edx-X11/EDX-X11---My-Portfolio-",
+      "author": {
+       "@id": "https://etworks.xyz/#me"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "EDX Quill",
+      "description": "A document editor for Windows, macOS and Linux that opens Word files and Google Docs, and exports PDF, HTML and Markdown.",
+      "url": "https://quill.etworks.xyz/",
+      "codeRepository": "https://github.com/Edx-X11/EDX-Quill",
+      "author": {
+       "@id": "https://etworks.xyz/#me"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "VideoRBI",
+      "description": "A synced video player for VRChat worlds, with club and event layouts and themes.",
+      "url": "https://videorbi.etworks.xyz/",
+      "codeRepository": "https://github.com/Edx-X11/VideoRBI",
+      "author": {
+       "@id": "https://etworks.xyz/#me"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "WebSite",
+      "name": "VRChat packages",
+      "description": "One Creator Companion listing for all my VRChat packages: VideoRBI, CommonRBI and EDX Live Weather.",
+      "url": "https://github.com/Edx-X11/vpm",
+      "codeRepository": "https://github.com/Edx-X11/vpm",
+      "author": {
+       "@id": "https://etworks.xyz/#me"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "EDX Live Weather",
+      "description": "Live weather for VRChat worlds, with matching apps for Windows, the Linux terminal and the browser toolbar.",
+      "url": "https://edx-x11.github.io/E_DX-s-weather-script/",
+      "codeRepository": "https://github.com/Edx-X11/E_DX-s-weather-script",
+      "author": {
+       "@id": "https://etworks.xyz/#me"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "RBI Archive",
+      "description": "A single-file tool for archiving project folders, searching Minecraft seeds, checking VRChat projects and showing live weather.",
+      "url": "https://edx-x11.github.io/rbi/",
+      "codeRepository": "https://github.com/Edx-X11/rbi",
+      "author": {
+       "@id": "https://etworks.xyz/#me"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "EDX Screen Terminal Plus",
+      "description": "A web control panel for Minecraft servers that runs from the server folder, with a client mod and a live demo.",
+      "url": "https://edx-x11.github.io/EDX-Screen-Terminal-Plus/",
+      "codeRepository": "https://github.com/Edx-X11/EDX-Screen-Terminal-Plus",
+      "author": {
+       "@id": "https://etworks.xyz/#me"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "E_DX Rose",
+      "description": "The dark rose colour theme behind all of these projects, with ports for terminals, editors, desktops and apps.",
+      "url": "https://edx-x11.github.io/E_DX-Rose/",
+      "codeRepository": "https://github.com/Edx-X11/E_DX-Rose",
+      "author": {
+       "@id": "https://etworks.xyz/#me"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "RBI Crate",
+      "description": "The .rbicrate specification: a ZIP-based archive that records a SHA-256 digest for every file, so it can check itself.",
+      "url": "https://github.com/Edx-X11/rbicrate",
+      "codeRepository": "https://github.com/Edx-X11/rbicrate",
+      "author": {
+       "@id": "https://etworks.xyz/#me"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "MNH",
+      "description": "A Discord bot and web dashboard for VRChat communities: account linking, levels, roles, moderation and music.",
+      "url": "https://github.com/Edx-X11/MNH",
+      "codeRepository": "https://github.com/Edx-X11/MNH",
+      "author": {
+       "@id": "https://etworks.xyz/#me"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 11,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "Gromfetch",
+      "description": "A tiny system-information tool in C for Linux and Windows: one static binary, no dependencies.",
+      "url": "https://github.com/Edx-X11/Gromfetch",
+      "codeRepository": "https://github.com/Edx-X11/Gromfetch",
+      "author": {
+       "@id": "https://etworks.xyz/#me"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 12,
+     "item": {
+      "@type": "SoftwareSourceCode",
+      "name": "E_DX's Arch Install Script",
+      "description": "A one-shot Arch Linux installer that detects the hardware and sets up KDE Plasma, gaming, VR and VRChat tools.",
+      "url": "https://github.com/Edx-X11/E_DX-s-Arch-install-Script",
+      "codeRepository": "https://github.com/Edx-X11/E_DX-s-Arch-install-Script",
+      "author": {
+       "@id": "https://etworks.xyz/#me"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="/contact.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#directory">Skip to the directory</a>
+<header class="hero">
+  <img class="moon" src="/logo.png" width="96" height="96" alt="The E_DX logo: a blood moon">
+  <div>
+    <h1>etworks.xyz</h1>
+    <p class="lede"><b>etworks.xyz</b> is the software hub and directory of <a href="https://maddie.etworks.xyz/">Maddie/Matta</a>
+      (E_DX), a developer in Glasgow. Desktop apps, command-line tools and VRChat world systems, all themed in E_DX Rose.
+      Every project has its own address below.</p>
+    <nav class="quick" aria-label="On this page">
+      <a href="#directory">Directory</a><a href="#contact">Contact</a><a href="https://maddie.etworks.xyz/">Portfolio</a><a href="https://github.com/Edx-X11">GitHub</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-  <img class="moon" src="/logo.png" width="132" height="132" alt="The E_DX logo: a blood moon">
-  <h1>Maddie/Matta<span>E_DX</span></h1>
-  <div class="bar" aria-hidden="true"><i></i></div>
-  <p role="status">Taking you to <a id="go" href="https://maddie.etworks.xyz/">maddie.etworks.xyz</a></p>
+<section id="directory" class="directory" aria-labelledby="dir-h">
+  <div class="head">
+    <h2 id="dir-h">Directory</h2>
+    <p>12 projects, 3 on their own etworks.xyz address so far. The rest link to where they live today.</p>
+  </div>
+  <ol class="zone">
+    <li class="row">
+      <a class="addr" href="https://maddie.etworks.xyz/"><span class="sub">maddie</span><span class="apex">.etworks.xyz</span></a>
+      <div class="what">
+        <h3><a href="https://maddie.etworks.xyz/">Portfolio and wiki</a></h3>
+        <p>Who I am, case studies for every project, and the wiki with guides for each one.</p>
+      </div>
+      <div class="meta"><span class="kind">Portfolio</span><a class="src" href="https://github.com/Edx-X11/EDX-X11---My-Portfolio-">Source</a></div>
+    </li>
+    <li class="row">
+      <a class="addr" href="https://quill.etworks.xyz/"><span class="sub">quill</span><span class="apex">.etworks.xyz</span></a>
+      <div class="what">
+        <h3><a href="https://quill.etworks.xyz/">EDX Quill</a></h3>
+        <p>A document editor for Windows, macOS and Linux that opens Word files and Google Docs, and exports PDF, HTML and Markdown.</p>
+      </div>
+      <div class="meta"><span class="kind">Desktop app</span><a class="src" href="https://github.com/Edx-X11/EDX-Quill">Source</a></div>
+    </li>
+    <li class="row">
+      <a class="addr" href="https://videorbi.etworks.xyz/"><span class="sub">videorbi</span><span class="apex">.etworks.xyz</span></a>
+      <div class="what">
+        <h3><a href="https://videorbi.etworks.xyz/">VideoRBI</a></h3>
+        <p>A synced video player for VRChat worlds, with club and event layouts and themes.</p>
+      </div>
+      <div class="meta"><span class="kind">VRChat</span><a class="src" href="https://github.com/Edx-X11/VideoRBI">Source</a></div>
+    </li>
+    <li class="row">
+      <a class="addr" href="https://github.com/Edx-X11/vpm"><span class="elsewhere">github.com/Edx-X11/vpm</span></a>
+      <div class="what">
+        <h3><a href="https://github.com/Edx-X11/vpm">VRChat packages</a></h3>
+        <p>One Creator Companion listing for all my VRChat packages: VideoRBI, CommonRBI and EDX Live Weather.</p>
+      </div>
+      <div class="meta"><span class="kind">VCC listing</span><a class="src" href="https://github.com/Edx-X11/vpm">Source</a></div>
+    </li>
+    <li class="row">
+      <a class="addr" href="https://edx-x11.github.io/E_DX-s-weather-script/"><span class="elsewhere">edx-x11.github.io/E_DX-s-weather-script</span></a>
+      <div class="what">
+        <h3><a href="https://edx-x11.github.io/E_DX-s-weather-script/">EDX Live Weather</a></h3>
+        <p>Live weather for VRChat worlds, with matching apps for Windows, the Linux terminal and the browser toolbar.</p>
+      </div>
+      <div class="meta"><span class="kind">VRChat and apps</span><a class="src" href="https://github.com/Edx-X11/E_DX-s-weather-script">Source</a></div>
+    </li>
+    <li class="row">
+      <a class="addr" href="https://edx-x11.github.io/rbi/"><span class="elsewhere">edx-x11.github.io/rbi</span></a>
+      <div class="what">
+        <h3><a href="https://edx-x11.github.io/rbi/">RBI Archive</a></h3>
+        <p>A single-file tool for archiving project folders, searching Minecraft seeds, checking VRChat projects and showing live weather.</p>
+      </div>
+      <div class="meta"><span class="kind">Command line</span><a class="src" href="https://github.com/Edx-X11/rbi">Source</a></div>
+    </li>
+    <li class="row">
+      <a class="addr" href="https://edx-x11.github.io/EDX-Screen-Terminal-Plus/"><span class="elsewhere">edx-x11.github.io/EDX-Screen-Terminal-Plus</span></a>
+      <div class="what">
+        <h3><a href="https://edx-x11.github.io/EDX-Screen-Terminal-Plus/">EDX Screen Terminal Plus</a></h3>
+        <p>A web control panel for Minecraft servers that runs from the server folder, with a client mod and a live demo.</p>
+      </div>
+      <div class="meta"><span class="kind">Minecraft</span><a class="src" href="https://github.com/Edx-X11/EDX-Screen-Terminal-Plus">Source</a></div>
+    </li>
+    <li class="row">
+      <a class="addr" href="https://edx-x11.github.io/E_DX-Rose/"><span class="elsewhere">edx-x11.github.io/E_DX-Rose</span></a>
+      <div class="what">
+        <h3><a href="https://edx-x11.github.io/E_DX-Rose/">E_DX Rose</a></h3>
+        <p>The dark rose colour theme behind all of these projects, with ports for terminals, editors, desktops and apps.</p>
+      </div>
+      <div class="meta"><span class="kind">Theme</span><a class="src" href="https://github.com/Edx-X11/E_DX-Rose">Source</a></div>
+    </li>
+    <li class="row">
+      <a class="addr" href="https://github.com/Edx-X11/rbicrate"><span class="elsewhere">github.com/Edx-X11/rbicrate</span></a>
+      <div class="what">
+        <h3><a href="https://github.com/Edx-X11/rbicrate">RBI Crate</a></h3>
+        <p>The .rbicrate specification: a ZIP-based archive that records a SHA-256 digest for every file, so it can check itself.</p>
+      </div>
+      <div class="meta"><span class="kind">File format</span><a class="src" href="https://github.com/Edx-X11/rbicrate">Source</a></div>
+    </li>
+    <li class="row">
+      <a class="addr" href="https://github.com/Edx-X11/MNH"><span class="elsewhere">github.com/Edx-X11/MNH</span></a>
+      <div class="what">
+        <h3><a href="https://github.com/Edx-X11/MNH">MNH</a></h3>
+        <p>A Discord bot and web dashboard for VRChat communities: account linking, levels, roles, moderation and music.</p>
+      </div>
+      <div class="meta"><span class="kind">Discord bot</span><a class="src" href="https://github.com/Edx-X11/MNH">Source</a></div>
+    </li>
+    <li class="row">
+      <a class="addr" href="https://github.com/Edx-X11/Gromfetch"><span class="elsewhere">github.com/Edx-X11/Gromfetch</span></a>
+      <div class="what">
+        <h3><a href="https://github.com/Edx-X11/Gromfetch">Gromfetch</a></h3>
+        <p>A tiny system-information tool in C for Linux and Windows: one static binary, no dependencies.</p>
+      </div>
+      <div class="meta"><span class="kind">Command line</span><a class="src" href="https://github.com/Edx-X11/Gromfetch">Source</a></div>
+    </li>
+    <li class="row">
+      <a class="addr" href="https://github.com/Edx-X11/E_DX-s-Arch-install-Script"><span class="elsewhere">github.com/Edx-X11/E_DX-s-Arch-install-Script</span></a>
+      <div class="what">
+        <h3><a href="https://github.com/Edx-X11/E_DX-s-Arch-install-Script">E_DX&#x27;s Arch Install Script</a></h3>
+        <p>A one-shot Arch Linux installer that detects the hardware and sets up KDE Plasma, gaming, VR and VRChat tools.</p>
+      </div>
+      <div class="meta"><span class="kind">Linux</span><a class="src" href="https://github.com/Edx-X11/E_DX-s-Arch-install-Script">Source</a></div>
+    </li>
+  </ol>
+</section>
+
+<section id="contact" class="contact" aria-labelledby="contact-h">
+  <div class="intro">
+    <h2 id="contact-h">Contact</h2>
+    <p>Questions about a project, a bug report, or something you'd like to build together. I read everything and reply from
+      <a href="mailto:matt@etworks.xyz">matt@etworks.xyz</a>.</p>
+    <p class="direct">
+      <a class="btn ghost" href="mailto:matt@etworks.xyz">Email matt@etworks.xyz</a>
+      <button class="btn ghost" type="button" id="copy-email" hidden>Copy email address</button>
+    </p>
+    <p class="also">Also on Discord as <b>spano._</b>, <a href="https://github.com/Edx-X11">GitHub</a> and <a href="https://orcid.org/0009-0005-7074-9329">ORCID</a>.</p>
+  </div>
+  <form id="contact-form" class="card" method="post" hidden novalidate>
+    <div id="form-status" class="status" role="status" aria-live="polite" hidden></div>
+    <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+    <label><span>Your email <span class="hint">so I can reply</span></span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+    <label>Topic
+      <select name="topic">
+          <option>General / Collaboration</option>
+          <option>EDX Quill</option>
+          <option>VideoRBI / VRChat</option>
+          <option>RBI Crate</option>
+          <option>Screen Terminal Plus</option>
+          <option>Other</option>
+      </select>
+    </label>
+    <label>Message<textarea name="message" rows="6" required minlength="10" maxlength="5000"></textarea></label>
+    <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn" type="submit">Send message</button>
+    <p class="small">Your message goes straight to my inbox. Nothing is stored on the way.</p>
+  </form>
+  <noscript><p class="small">The contact form needs JavaScript. Email <a href="mailto:matt@etworks.xyz">matt@etworks.xyz</a> instead.</p></noscript>
+</section>
 </main>
-<script>var t="https://maddie.etworks.xyz"+location.pathname+location.search+location.hash;var q=matchMedia("(prefers-reduced-motion: reduce)").matches;document.getElementById("go").href=t;setTimeout(function(){location.replace(t)},q?0:1100);</script>
+
+<footer class="foot">
+  <p>etworks.xyz is run by Maddie/Matta (E_DX) in Glasgow, Scotland.</p>
+  <p class="links"><a href="mailto:matt@etworks.xyz">matt@etworks.xyz</a><a href="https://github.com/Edx-X11">GitHub</a><a href="https://orcid.org/0009-0005-7074-9329">ORCID</a></p>
+</footer>
 </body>
 </html>

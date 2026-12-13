@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Builds index.html, sitemap.xml and robots.txt for etworks.xyz from sites.json.
+
+    python3 tools/build.py          write the files
+    python3 tools/build.py --check  fail if the committed files are out of date (used by CI)
+"""
+import datetime as dt
+import html
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HUB = "https://etworks.xyz/"
+EMAIL = "matt@etworks.xyz"
+ORCID = "https://orcid.org/0009-0005-7074-9329"
+GITHUB = "https://github.com/Edx-X11"
+TOPICS = ["General / Collaboration", "EDX Quill", "VideoRBI / VRChat", "RBI Crate", "Screen Terminal Plus", "Other"]
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def url_for(site):
+    return f"https://{site['host']}.etworks.xyz/" if site["live"] else site["now"]
+
+
+def shown_host(site):
+    """The address a visitor will actually land on."""
+    if site["live"]:
+        return f"{site['host']}.etworks.xyz"
+    u = site["now"].split("://", 1)[1].rstrip("/")
+    return u
+
+
+def json_ld(sites):
+    person = {
+        "@type": "Person", "@id": HUB + "#me", "name": "Maddie/Matta",
+        "alternateName": ["Maddie", "Matta", "E_DX", "Edx-X11"],
+        "jobTitle": "Software developer", "email": "mailto:" + EMAIL, "url": HUB,
+        "image": HUB + "logo.png",
+        "address": {"@type": "PostalAddress", "addressLocality": "Glasgow", "addressRegion": "Scotland", "addressCountry": "GB"},
+        "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0005-7074-9329"},
+        "sameAs": [ORCID, GITHUB, "https://maddie.etworks.xyz/"],
+    }
+    site = {
+        "@type": "WebSite", "@id": HUB + "#site", "name": "etworks.xyz", "url": HUB,
+        "description": "The software hub and directory of Maddie/Matta (E_DX), a developer in Glasgow.",
+        "author": {"@id": HUB + "#me"}, "publisher": {"@id": HUB + "#me"}, "inLanguage": "en-GB",
+    }
+    items = {
+        "@type": "ItemList", "@id": HUB + "#directory", "name": "Sites on etworks.xyz",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1,
+             "item": {"@type": "WebSite" if s["kind"] in ("Portfolio", "VCC listing") else "SoftwareSourceCode",
+                      "name": s["name"], "description": s["summary"], "url": url_for(s),
+                      "codeRepository": "https://github.com/" + s["repo"], "author": {"@id": HUB + "#me"}}}
+            for i, s in enumerate(sites)
+        ],
+    }
+    return json.dumps({"@context": "https://schema.org", "@graph": [site, person, items]}, indent=1, ensure_ascii=False)
+
+
+def directory(sites):
+    rows = []
+    for s in sites:
+        here = url_for(s)
+        host = shown_host(s)
+        if s["live"]:
+            addr = f'<span class="sub">{esc(s["host"])}</span><span class="apex">.etworks.xyz</span>'
+        else:
+            addr = f'<span class="elsewhere">{esc(host)}</span>'
+        rows.append(f"""    <li class="row">
+      <a class="addr" href="{esc(here)}">{addr}</a>
+      <div class="what">
+        <h3><a href="{esc(here)}">{esc(s["name"])}</a></h3>
+        <p>{esc(s["summary"])}</p>
+      </div>
+      <div class="meta"><span class="kind">{esc(s["kind"])}</span><a class="src" href="https://github.com/{esc(s["repo"])}">Source</a></div>
+    </li>""")
+    return "\n".join(rows)
+
+
+def page(sites):
+    live = sum(1 for s in sites if s["live"])
+    topics = "\n".join(f'          <option>{esc(t)}</option>' for t in TOPICS)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://*.workers.dev https://*.etworks.xyz; base-uri 'none'; form-action 'self' mailto:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>etworks.xyz: software by Maddie/Matta (E_DX), Glasgow</title>
+<meta name="description" content="etworks.xyz is the software hub and directory of Maddie/Matta (E_DX, Edx-X11), a developer in Glasgow: EDX Quill, VideoRBI, RBI Archive, EDX Live Weather, E_DX Rose and more.">
+<meta name="author" content="Maddie/Matta (E_DX)">
+<meta name="theme-color" content="#160c12">
+<link rel="canonical" href="{HUB}">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="preload" href="/fonts/Gelasio.woff" as="font" type="font/woff" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="etworks.xyz">
+<meta property="og:title" content="etworks.xyz: software by Maddie/Matta (E_DX)">
+<meta property="og:description" content="The software hub and directory of Maddie/Matta (E_DX), a developer in Glasgow.">
+<meta property="og:url" content="{HUB}">
+<meta property="og:image" content="{HUB}logo.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{json_ld(sites)}
+</script>
+<script src="/contact.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#directory">Skip to the directory</a>
+<header class="hero">
+  <img class="moon" src="/logo.png" width="96" height="96" alt="The E_DX logo: a blood moon">
+  <div>
+    <h1>etworks.xyz</h1>
+    <p class="lede"><b>etworks.xyz</b> is the software hub and directory of <a href="https://maddie.etworks.xyz/">Maddie/Matta</a>
+      (E_DX), a developer in Glasgow. Desktop apps, command-line tools and VRChat world systems, all themed in E_DX Rose.
+      Every project has its own address below.</p>
+    <nav class="quick" aria-label="On this page">
+      <a href="#directory">Directory</a><a href="#contact">Contact</a><a href="https://maddie.etworks.xyz/">Portfolio</a><a href="{GITHUB}">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="directory" class="directory" aria-labelledby="dir-h">
+  <div class="head">
+    <h2 id="dir-h">Directory</h2>
+    <p>{len(sites)} projects, {live} on their own etworks.xyz address so far. The rest link to where they live today.</p>
+  </div>
+  <ol class="zone">
+{directory(sites)}
+  </ol>
+</section>
+
+<section id="contact" class="contact" aria-labelledby="contact-h">
+  <div class="intro">
+    <h2 id="contact-h">Contact</h2>
+    <p>Questions about a project, a bug report, or something you'd like to build together. I read everything and reply from
+      <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+    <p class="direct">
+      <a class="btn ghost" href="mailto:{EMAIL}">Email {EMAIL}</a>
+      <button class="btn ghost" type="button" id="copy-email" hidden>Copy email address</button>
+    </p>
+    <p class="also">Also on Discord as <b>spano._</b>, <a href="{GITHUB}">GitHub</a> and <a href="{ORCID}">ORCID</a>.</p>
+  </div>
+  <form id="contact-form" class="card" method="post" hidden novalidate>
+    <div id="form-status" class="status" role="status" aria-live="polite" hidden></div>
+    <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+    <label><span>Your email <span class="hint">so I can reply</span></span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+    <label>Topic
+      <select name="topic">
+{topics}
+      </select>
+    </label>
+    <label>Message<textarea name="message" rows="6" required minlength="10" maxlength="5000"></textarea></label>
+    <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn" type="submit">Send message</button>
+    <p class="small">Your message goes straight to my inbox. Nothing is stored on the way.</p>
+  </form>
+  <noscript><p class="small">The contact form needs JavaScript. Email <a href="mailto:{EMAIL}">{EMAIL}</a> instead.</p></noscript>
+</section>
+</main>
+
+<footer class="foot">
+  <p>etworks.xyz is run by Maddie/Matta (E_DX) in Glasgow, Scotland.</p>
+  <p class="links"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{GITHUB}">GitHub</a><a href="{ORCID}">ORCID</a></p>
+</footer>
+</body>
+</html>
+"""
+
+
+def sitemap(sites):
+    today = dt.date.today().isoformat()
+    urls = [HUB] + [f"https://{s['host']}.etworks.xyz/" for s in sites if s["live"]]
+    body = "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
+
+
+ROBOTS = "User-agent: *\nAllow: /\n\nSitemap: https://etworks.xyz/sitemap.xml\n"
+
+
+def main():
+    sites = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))["sites"]
+    for s in sites:
+        assert s["host"].isalnum() and s["now"].startswith("https://"), s
+    out = {"index.html": page(sites), "robots.txt": ROBOTS}
+    check = "--check" in sys.argv
+    stale = []
+    for name, text in out.items():
+        p = ROOT / name
+        if check:
+            if not p.exists() or p.read_text(encoding="utf-8") != text:
+                stale.append(name)
+        else:
+            p.write_text(text, encoding="utf-8")
+    # the sitemap carries today's date, so CI only checks that it lists the right addresses
+    sm = sitemap(sites)
+    if check:
+        def locs(t): return [l.split("<loc>")[1].split("</loc>")[0] for l in t.splitlines() if "<loc>" in l]
+        if locs((ROOT / "sitemap.xml").read_text(encoding="utf-8")) != locs(sm):
+            stale.append("sitemap.xml")
+        if stale:
+            sys.exit("Out of date, run python3 tools/build.py: " + ", ".join(stale))
+        print("Up to date.")
+    else:
+        (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
+        print(f"Built index.html, sitemap.xml and robots.txt: {len(sites)} sites, {sum(s['live'] for s in sites)} live.")
+
+
+if __name__ == "__main__":
+    main()

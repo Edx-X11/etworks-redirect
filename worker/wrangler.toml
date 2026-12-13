@@ -1,0 +1,15 @@
+# Cloudflare Worker for the etworks.xyz contact form. Deploy from this folder: npx wrangler deploy
+name = "etworks-contact"
+main = "contact-worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+TO_ADDRESS = "matt@etworks.xyz"
+# Must be on a domain you've verified in Resend (Resend > Domains > etworks.xyz).
+FROM_ADDRESS = "etworks.xyz contact <contact@etworks.xyz>"
+# The only sites allowed to send, comma-separated.
+ALLOWED_ORIGINS = "https://etworks.xyz,https://www.etworks.xyz,https://maddie.etworks.xyz"
+
+# The Resend key is a secret, so it never goes in this file. Add it once with:
+#   npx wrangler secret put RESEND_API_KEY

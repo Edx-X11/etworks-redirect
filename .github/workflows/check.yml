@@ -1,0 +1,25 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pages are built from sites.json
+        run: python3 tools/build.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Contact Worker tests
+        run: node worker/test.mjs
+      - name: Files GitHub Pages serves are all here
+        run: |
+          for f in CNAME index.html 404.html styles.css contact.js robots.txt sitemap.xml logo.png favicon.png fonts/Gelasio.woff; do
+            test -s "$f" || { echo "missing $f"; exit 1; }
+          done
+          grep -qx 'etworks.xyz' CNAME
