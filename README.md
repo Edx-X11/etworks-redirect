@@ -1,16 +1,26 @@
-# etworks-redirect
+# etworks.xyz
 
-Sends **etworks.xyz** and **www.etworks.xyz** to the portfolio at **https://maddie.etworks.xyz/**, over HTTPS.
+The home page of **[etworks.xyz](https://etworks.xyz/)**: the software hub and directory of Maddie/Matta (E_DX), with a
+link to every project's own `*.etworks.xyz` address and a contact form.
 
-It's a GitHub Pages site with a custom domain, so GitHub provides the HTTPS certificate. Any path is kept:
-`etworks.xyz/wiki/edx-quill.html` opens `maddie.etworks.xyz/wiki/edx-quill.html`.
+It's a plain GitHub Pages site served from `main`, so the `CNAME` file sets the domain and GitHub provides HTTPS.
 
-- `index.html` and `404.html`: a one-second loading screen with the E_DX logo, then the redirect
-  (instant for people who turn off animations; a meta refresh covers browsers without JavaScript).
+## Files
+
+- `sites.json`: the directory. **Edit this, not `index.html`.** Set a site's `"live": true` once its `*.etworks.xyz`
+  address works, then run `python3 tools/build.py` and commit. Until then the page links to where the site lives today.
+- `tools/build.py`: writes `index.html`, `sitemap.xml` and `robots.txt` from `sites.json`, including the schema.org data
+  for search engines. CI (`.github/workflows/check.yml`) fails if they're out of date.
+- `styles.css`, `contact.js`, `fonts/` (Gelasio, Source Sans 3 and Anonymous Pro, SIL Open Font Licence): the page's
+  own files. A strict Content-Security-Policy lets the page load nothing else.
+- `worker/`: the Cloudflare Worker behind the contact form. Setup is in [`worker/README.md`](worker/README.md). The form
+  stays hidden until you put the Worker's address in `CONTACT_ENDPOINT` at the top of `contact.js`.
+- `404.html`: any other path is sent on to the portfolio, so old links like `etworks.xyz/wiki/edx-quill.html` still open
+  `maddie.etworks.xyz/wiki/edx-quill.html`.
 - `logo.png` and `favicon.png`: the E_DX blood-moon logo.
-    A strict Content-Security-Policy allows only that one inline script and this site's own images, so the page loads nothing else.
-- `CNAME`: the custom domain. GitHub also redirects `www.etworks.xyz` here.
-- The pages are `noindex` and point their canonical address at the portfolio, so search engines list the portfolio, not this.
 
-DNS (Namecheap): four `A` records on `@` to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153,
-and a `CNAME` on `www` to `edx-x11.github.io`.
+## DNS (Namecheap)
+
+Four `A` records on `@` to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153, and a `CNAME` on
+`www` to `edx-x11.github.io`. Each project subdomain is a `CNAME` to `edx-x11.github.io`, with the domain also set in that
+repo's **Settings → Pages**.
