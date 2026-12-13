@@ -118,11 +118,12 @@ def title_of(r):
 
 def ld(rels):
     """Structured data: a collection page listing the releases, with breadcrumbs back to the hub."""
-    items = [{"@type": "ListItem", "position": i + 1, "item": {
+    items = [{"@type": "ListItem", "position": i + 1, "item": {k: v for k, v in {
         "@type": "SoftwareApplication", "name": r["project"], "softwareVersion": re.sub(r"^\D+", "", r["tag"]) or r["tag"],
         "datePublished": r["date"][:10], "url": r["url"], "applicationCategory": "DeveloperApplication",
         **({"releaseNotes": r["summary"]} if r["summary"] else {}),
-        "author": {"@id": HUB + "#me"}}} for i, r in enumerate(rels[:30])]
+        "isPartOf": {"@id": f"https://{r['host']}.etworks.xyz/#app"} if r["live"] and r["host"] not in ("maddie", "vpm") else None,
+        "author": {"@id": "https://maddie.etworks.xyz/#me"}}.items() if v is not None}} for i, r in enumerate(rels[:30])]
     graph = [
         {"@type": "CollectionPage", "@id": HUB + "updates.html", "url": HUB + "updates.html", "name": "Updates: every release from etworks.xyz",
          "description": "Every release of every project by Maddie/Matta (E_DX), newest first.", "inLanguage": "en-GB",
