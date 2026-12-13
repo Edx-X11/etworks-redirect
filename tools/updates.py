@@ -116,6 +116,25 @@ def title_of(r):
     return f"{r['project']}: {r['name']}"
 
 
+def ld(rels):
+    """Structured data: a collection page listing the releases, with breadcrumbs back to the hub."""
+    items = [{"@type": "ListItem", "position": i + 1, "item": {
+        "@type": "SoftwareApplication", "name": r["project"], "softwareVersion": re.sub(r"^\D+", "", r["tag"]) or r["tag"],
+        "datePublished": r["date"][:10], "url": r["url"], "applicationCategory": "DeveloperApplication",
+        **({"releaseNotes": r["summary"]} if r["summary"] else {}),
+        "author": {"@id": HUB + "#me"}}} for i, r in enumerate(rels[:30])]
+    graph = [
+        {"@type": "CollectionPage", "@id": HUB + "updates.html", "url": HUB + "updates.html", "name": "Updates: every release from etworks.xyz",
+         "description": "Every release of every project by Maddie/Matta (E_DX), newest first.", "inLanguage": "en-GB",
+         "isPartOf": {"@id": HUB + "#site"}, "dateModified": rels[0]["date"] if rels else None,
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "etworks.xyz", "item": HUB},
+            {"@type": "ListItem", "position": 2, "name": "Updates", "item": HUB + "updates.html"}]},
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+
+
 def page(rels, n_projects):
     months, rows = {}, []
     for r in rels[:SHOWN]:
@@ -148,6 +167,7 @@ def page(rels, n_projects):
 <meta name="theme-color" content="#160c12" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fbf4f5" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="{HUB}updates.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="alternate" type="application/atom+xml" title="etworks.xyz updates" href="{HUB}updates.xml">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/styles.css">
@@ -159,7 +179,15 @@ def page(rels, n_projects):
 <meta property="og:title" content="Updates from etworks.xyz">
 <meta property="og:description" content="Every release of every project by Maddie/Matta (E_DX), newest first.">
 <meta property="og:url" content="{HUB}updates.html">
-<meta property="og:image" content="{HUB}logo.png">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{HUB}og-updates.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Updates from etworks.xyz: every release of every project">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{ld(rels)}
+</script>
 </head>
 <body>
 <div class="edx-load follow-scheme" aria-hidden="true"><img src="/edx-logo.png" width="112" height="112" alt=""><p>Updates<span>etworks.xyz</span></p><b><i></i></b></div>

@@ -26,7 +26,7 @@ jobs:
         run: python3 tools/updates.py --out _site
       - name: Gather the site
         run: |
-          cp -r index.html 404.html styles.css contact.js theme.js edx-load.css edx-load.js edx-logo.png logo.png favicon.png \
+          cp -r index.html 404.html styles.css contact.js theme.js og.jpg og-updates.jpg edx-load.css edx-load.js edx-logo.png logo.png favicon.png \
                 robots.txt sitemap.xml CNAME .nojekyll fonts _site/
           # every local file a page refers to must be there
           for f in _site/*.html; do

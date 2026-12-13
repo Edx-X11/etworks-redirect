@@ -8,9 +8,12 @@
 <title>etworks.xyz: software by Maddie/Matta (E_DX), Glasgow</title>
 <meta name="description" content="etworks.xyz is the software hub and directory of Maddie/Matta (E_DX, Edx-X11), a developer in Glasgow: EDX Quill, VideoRBI, RBI Archive, EDX Live Weather, E_DX Rose and more.">
 <meta name="author" content="Maddie/Matta (E_DX)">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="theme-color" content="#160c12" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fbf4f5" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://etworks.xyz/">
+<link rel="me" href="https://github.com/Edx-X11">
+<link rel="author" href="https://maddie.etworks.xyz/wiki/about.html">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/styles.css">
 <link rel="preload" href="/fonts/Gelasio.woff" as="font" type="font/woff" crossorigin>
@@ -19,8 +22,12 @@
 <meta property="og:title" content="etworks.xyz: software by Maddie/Matta (E_DX)">
 <meta property="og:description" content="The software hub and directory of Maddie/Matta (E_DX), a developer in Glasgow.">
 <meta property="og:url" content="https://etworks.xyz/">
-<meta property="og:image" content="https://etworks.xyz/logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://etworks.xyz/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="etworks.xyz: software by Maddie/Matta (E_DX), Glasgow">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -40,6 +47,28 @@
    "inLanguage": "en-GB"
   },
   {
+   "@type": "WebPage",
+   "@id": "https://etworks.xyz/#page",
+   "url": "https://etworks.xyz/",
+   "name": "etworks.xyz: software by Maddie/Matta (E_DX), Glasgow",
+   "isPartOf": {
+    "@id": "https://etworks.xyz/#site"
+   },
+   "about": {
+    "@id": "https://etworks.xyz/#me"
+   },
+   "inLanguage": "en-GB",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://etworks.xyz/og.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "mainEntity": {
+    "@id": "https://etworks.xyz/#directory"
+   }
+  },
+  {
    "@type": "Person",
    "@id": "https://etworks.xyz/#me",
    "name": "Maddie/Matta",
@@ -53,6 +82,27 @@
    "email": "mailto:matt@etworks.xyz",
    "url": "https://etworks.xyz/",
    "image": "https://etworks.xyz/logo.png",
+   "description": "Maddie, also Matta and E_DX online, is a software developer in Glasgow who builds open-source desktop apps, command-line tools, VRChat world systems and Minecraft server software.",
+   "homeLocation": {
+    "@type": "Place",
+    "name": "Glasgow, Scotland"
+   },
+   "knowsAbout": [
+    "Linux",
+    "Arch Linux",
+    "VRChat",
+    "UdonSharp",
+    "Unity",
+    "Minecraft modding",
+    "Java",
+    "C",
+    "Python",
+    "JavaScript",
+    "Node.js",
+    "GitHub Actions",
+    "open-source software"
+   ],
+   "mainEntityOfPage": "https://maddie.etworks.xyz/wiki/about.html",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Glasgow",
@@ -77,7 +127,6 @@
       "name": "Portfolio and wiki",
       "description": "Who I am, case studies for every project, and the wiki with guides for each one.",
       "url": "https://maddie.etworks.xyz/",
-      "codeRepository": "https://github.com/Edx-X11/EDX-X11---My-Portfolio-",
       "author": {
        "@id": "https://etworks.xyz/#me"
       }
@@ -87,28 +136,42 @@
      "@type": "ListItem",
      "position": 2,
      "item": {
-      "@type": "SoftwareSourceCode",
+      "@type": "SoftwareApplication",
       "name": "EDX Quill",
       "description": "A document editor for Windows, macOS and Linux that opens Word files and Google Docs, and exports PDF, HTML and Markdown.",
       "url": "https://quill.etworks.xyz/",
-      "codeRepository": "https://github.com/Edx-X11/EDX-Quill",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "GBP"
+      },
       "author": {
        "@id": "https://etworks.xyz/#me"
-      }
+      },
+      "sameAs": "https://github.com/Edx-X11/EDX-Quill"
      }
     },
     {
      "@type": "ListItem",
      "position": 3,
      "item": {
-      "@type": "SoftwareSourceCode",
+      "@type": "SoftwareApplication",
       "name": "VideoRBI",
       "description": "A synced video player for VRChat worlds, with playlists, queues, livestreams and AudioLink.",
       "url": "https://videorbi.etworks.xyz/",
-      "codeRepository": "https://github.com/Edx-X11/VideoRBI",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "VRChat (Unity)",
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "GBP"
+      },
       "author": {
        "@id": "https://etworks.xyz/#me"
-      }
+      },
+      "sameAs": "https://github.com/Edx-X11/VideoRBI"
      }
     },
     {
@@ -119,7 +182,6 @@
       "name": "VRChat packages",
       "description": "One Creator Companion listing for all my VRChat packages: VideoRBI, CommonRBI and EDX Live Weather.",
       "url": "https://vpm.etworks.xyz/",
-      "codeRepository": "https://github.com/Edx-X11/vpm",
       "author": {
        "@id": "https://etworks.xyz/#me"
       }
@@ -129,112 +191,168 @@
      "@type": "ListItem",
      "position": 5,
      "item": {
-      "@type": "SoftwareSourceCode",
+      "@type": "SoftwareApplication",
       "name": "EDX Live Weather",
       "description": "Live weather for VRChat worlds, with matching apps for Windows, the Linux terminal and the browser toolbar.",
       "url": "https://weather.etworks.xyz/",
-      "codeRepository": "https://github.com/Edx-X11/E_DX-s-weather-script",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "VRChat (Unity), Windows, Linux, Chrome, Firefox",
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "GBP"
+      },
       "author": {
        "@id": "https://etworks.xyz/#me"
-      }
+      },
+      "sameAs": "https://github.com/Edx-X11/E_DX-s-weather-script"
      }
     },
     {
      "@type": "ListItem",
      "position": 6,
      "item": {
-      "@type": "SoftwareSourceCode",
+      "@type": "SoftwareApplication",
       "name": "RBI Archive",
       "description": "A single-file tool for archiving project folders, searching Minecraft seeds, checking VRChat projects and showing live weather.",
       "url": "https://rbi.etworks.xyz/",
-      "codeRepository": "https://github.com/Edx-X11/rbi",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "GBP"
+      },
       "author": {
        "@id": "https://etworks.xyz/#me"
-      }
+      },
+      "sameAs": "https://github.com/Edx-X11/rbi"
      }
     },
     {
      "@type": "ListItem",
      "position": 7,
      "item": {
-      "@type": "SoftwareSourceCode",
+      "@type": "SoftwareApplication",
       "name": "EDX Screen Terminal Plus",
       "description": "A web control panel for Minecraft servers that runs from the server folder, with a client mod and a live demo.",
       "url": "https://mc.etworks.xyz/",
-      "codeRepository": "https://github.com/Edx-X11/EDX-Screen-Terminal-Plus",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Windows, Linux, OpenBSD; Minecraft",
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "GBP"
+      },
       "author": {
        "@id": "https://etworks.xyz/#me"
-      }
+      },
+      "sameAs": "https://github.com/Edx-X11/EDX-Screen-Terminal-Plus"
      }
     },
     {
      "@type": "ListItem",
      "position": 8,
      "item": {
-      "@type": "SoftwareSourceCode",
+      "@type": "SoftwareApplication",
       "name": "E_DX Rose",
       "description": "The rose colour theme behind all of these projects, dark or light (Rose Dawn), with ports for terminals, editors, desktops and apps.",
       "url": "https://rose.etworks.xyz/",
-      "codeRepository": "https://github.com/Edx-X11/E_DX-Rose",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "GBP"
+      },
       "author": {
        "@id": "https://etworks.xyz/#me"
-      }
+      },
+      "sameAs": "https://github.com/Edx-X11/E_DX-Rose"
      }
     },
     {
      "@type": "ListItem",
      "position": 9,
      "item": {
-      "@type": "SoftwareSourceCode",
+      "@type": "SoftwareApplication",
       "name": "RBI Crate",
       "description": "A self-verifying archive format with a desktop viewer and packer for Windows, macOS and Linux, a Java library and a Unity tool.",
       "url": "https://rbicrate.etworks.xyz/",
-      "codeRepository": "https://github.com/Edx-X11/rbicrate",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "GBP"
+      },
       "author": {
        "@id": "https://etworks.xyz/#me"
-      }
+      },
+      "sameAs": "https://github.com/Edx-X11/rbicrate"
      }
     },
     {
      "@type": "ListItem",
      "position": 10,
      "item": {
-      "@type": "SoftwareSourceCode",
+      "@type": "SoftwareApplication",
       "name": "MNH",
       "description": "A Discord bot and web dashboard for VRChat communities: account linking, levels, roles, moderation and music.",
       "url": "https://mnh.etworks.xyz/",
-      "codeRepository": "https://github.com/Edx-X11/MNH",
+      "applicationCategory": "CommunicationApplication",
+      "operatingSystem": "Linux (Docker)",
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "GBP"
+      },
       "author": {
        "@id": "https://etworks.xyz/#me"
-      }
+      },
+      "sameAs": "https://github.com/Edx-X11/MNH"
      }
     },
     {
      "@type": "ListItem",
      "position": 11,
      "item": {
-      "@type": "SoftwareSourceCode",
+      "@type": "SoftwareApplication",
       "name": "Gromfetch",
       "description": "A tiny system-information tool in C for Linux and Windows: one static binary, no dependencies.",
       "url": "https://gromfetch.etworks.xyz/",
-      "codeRepository": "https://github.com/Edx-X11/Gromfetch",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux, Windows",
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "GBP"
+      },
       "author": {
        "@id": "https://etworks.xyz/#me"
-      }
+      },
+      "sameAs": "https://github.com/Edx-X11/Gromfetch"
      }
     },
     {
      "@type": "ListItem",
      "position": 12,
      "item": {
-      "@type": "SoftwareSourceCode",
+      "@type": "SoftwareApplication",
       "name": "E_DX's Arch Install Script",
       "description": "A one-shot Arch Linux installer that detects the hardware and sets up KDE Plasma, gaming, VR and VRChat tools.",
       "url": "https://repo.etworks.xyz/",
-      "codeRepository": "https://github.com/Edx-X11/E_DX-s-Arch-install-Script",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Arch Linux",
+      "offers": {
+       "@type": "Offer",
+       "price": "0",
+       "priceCurrency": "GBP"
+      },
       "author": {
        "@id": "https://etworks.xyz/#me"
-      }
+      },
+      "sameAs": "https://github.com/Edx-X11/E_DX-s-Arch-install-Script"
      }
     }
    ]

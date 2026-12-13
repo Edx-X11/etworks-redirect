@@ -25,7 +25,8 @@ appear on the Updates page within the hour without anyone touching it.
   stays hidden until you put the Worker's address in `CONTACT_ENDPOINT` at the top of `contact.js`.
 - `404.html`: any other path is sent on to the portfolio, so old links like `etworks.xyz/wiki/edx-quill.html` still open
   `maddie.etworks.xyz/wiki/edx-quill.html`.
-- `logo.png` and `favicon.png`: the E_DX blood-moon logo.
+- `logo.png` and `favicon.png`: the E_DX blood-moon logo. `og.jpg` and `og-updates.jpg` are the 1200×630 link-preview
+  images for the home page and the Updates page.
 
 ## DNS (Namecheap)
 

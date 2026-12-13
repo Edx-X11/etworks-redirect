@@ -33,12 +33,25 @@ def shown_host(site):
     return u
 
 
+CATEGORY = {"Desktop app": "BusinessApplication", "VRChat": "MultimediaApplication", "VRChat and apps": "UtilitiesApplication",
+            "Command line": "DeveloperApplication", "Minecraft": "GameApplication", "Theme": "DesignApplication",
+            "File format": "UtilitiesApplication", "Discord bot": "CommunicationApplication", "Linux": "DeveloperApplication"}
+OS = {"quill": "Windows, macOS, Linux", "videorbi": "VRChat (Unity)", "weather": "VRChat (Unity), Windows, Linux, Chrome, Firefox",
+      "rbi": "Windows, macOS, Linux", "mc": "Windows, Linux, OpenBSD; Minecraft", "rose": "Windows, macOS, Linux",
+      "rbicrate": "Windows, macOS, Linux", "mnh": "Linux (Docker)", "gromfetch": "Linux, Windows", "repo": "Arch Linux"}
+
+
 def json_ld(sites):
     person = {
         "@type": "Person", "@id": HUB + "#me", "name": "Maddie/Matta",
         "alternateName": ["Maddie", "Matta", "E_DX", "Edx-X11"],
         "jobTitle": "Software developer", "email": "mailto:" + EMAIL, "url": HUB,
         "image": HUB + "logo.png",
+        "description": "Maddie, also Matta and E_DX online, is a software developer in Glasgow who builds open-source desktop apps, command-line tools, VRChat world systems and Minecraft server software.",
+        "homeLocation": {"@type": "Place", "name": "Glasgow, Scotland"},
+        "knowsAbout": ["Linux", "Arch Linux", "VRChat", "UdonSharp", "Unity", "Minecraft modding", "Java", "C", "Python",
+                       "JavaScript", "Node.js", "GitHub Actions", "open-source software"],
+        "mainEntityOfPage": "https://maddie.etworks.xyz/wiki/about.html",
         "address": {"@type": "PostalAddress", "addressLocality": "Glasgow", "addressRegion": "Scotland", "addressCountry": "GB"},
         "sameAs": [GITHUB, "https://maddie.etworks.xyz/"],
     }
@@ -47,17 +60,27 @@ def json_ld(sites):
         "description": "The software hub and directory of Maddie/Matta (E_DX), a developer in Glasgow.",
         "author": {"@id": HUB + "#me"}, "publisher": {"@id": HUB + "#me"}, "inLanguage": "en-GB",
     }
+    page = {
+        "@type": "WebPage", "@id": HUB + "#page", "url": HUB, "name": "etworks.xyz: software by Maddie/Matta (E_DX), Glasgow",
+        "isPartOf": {"@id": HUB + "#site"}, "about": {"@id": HUB + "#me"}, "inLanguage": "en-GB",
+        "primaryImageOfPage": {"@type": "ImageObject", "url": HUB + "og.jpg", "width": 1200, "height": 630},
+        "mainEntity": {"@id": HUB + "#directory"},
+    }
     items = {
         "@type": "ItemList", "@id": HUB + "#directory", "name": "Sites on etworks.xyz",
         "itemListElement": [
             {"@type": "ListItem", "position": i + 1,
-             "item": {"@type": "WebSite" if s["kind"] in ("Portfolio", "VCC listing") else "SoftwareSourceCode",
-                      "name": s["name"], "description": s["summary"], "url": url_for(s),
-                      "codeRepository": "https://github.com/" + s["repo"], "author": {"@id": HUB + "#me"}}}
+             "item": ({"@type": "WebSite", "name": s["name"], "description": s["summary"], "url": url_for(s),
+                       "author": {"@id": HUB + "#me"}} if s["kind"] in ("Portfolio", "VCC listing") else
+                      {"@type": "SoftwareApplication", "name": s["name"], "description": s["summary"], "url": url_for(s),
+                       "applicationCategory": CATEGORY.get(s["kind"], "DeveloperApplication"),
+                       "operatingSystem": OS.get(s["host"], "Windows, macOS, Linux"),
+                       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
+                       "author": {"@id": HUB + "#me"}, "sameAs": "https://github.com/" + s["repo"]})}
             for i, s in enumerate(sites)
         ],
     }
-    return json.dumps({"@context": "https://schema.org", "@graph": [site, person, items]}, indent=1, ensure_ascii=False)
+    return json.dumps({"@context": "https://schema.org", "@graph": [site, page, person, items]}, indent=1, ensure_ascii=False)
 
 
 def directory(sites):
@@ -93,9 +116,12 @@ def page(sites):
 <title>etworks.xyz: software by Maddie/Matta (E_DX), Glasgow</title>
 <meta name="description" content="etworks.xyz is the software hub and directory of Maddie/Matta (E_DX, Edx-X11), a developer in Glasgow: EDX Quill, VideoRBI, RBI Archive, EDX Live Weather, E_DX Rose and more.">
 <meta name="author" content="Maddie/Matta (E_DX)">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="theme-color" content="#160c12" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fbf4f5" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="{HUB}">
+<link rel="me" href="{GITHUB}">
+<link rel="author" href="https://maddie.etworks.xyz/wiki/about.html">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/styles.css">
 <link rel="preload" href="/fonts/Gelasio.woff" as="font" type="font/woff" crossorigin>
@@ -104,8 +130,12 @@ def page(sites):
 <meta property="og:title" content="etworks.xyz: software by Maddie/Matta (E_DX)">
 <meta property="og:description" content="The software hub and directory of Maddie/Matta (E_DX), a developer in Glasgow.">
 <meta property="og:url" content="{HUB}">
-<meta property="og:image" content="{HUB}logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{HUB}og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="etworks.xyz: software by Maddie/Matta (E_DX), Glasgow">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {json_ld(sites)}
 </script>
