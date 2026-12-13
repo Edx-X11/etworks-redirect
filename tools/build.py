@@ -41,11 +41,16 @@ OS = {"quill": "Windows, macOS, Linux", "videorbi": "VRChat (Unity)", "weather":
       "rbicrate": "Windows, macOS, Linux", "mnh": "Linux (Docker)", "gromfetch": "Linux, Windows", "repo": "Arch Linux"}
 
 
+# One person record for every etworks.xyz site, defined on the portfolio's profile page, and one id per project app
+# (https://<host>.etworks.xyz/#app) that the project's own site uses too, so search engines join it all up.
+ME = "https://maddie.etworks.xyz/#me"
+
+
 def json_ld(sites):
     person = {
-        "@type": "Person", "@id": HUB + "#me", "name": "Maddie/Matta",
+        "@type": "Person", "@id": ME, "name": "Maddie/Matta",
         "alternateName": ["Maddie", "Matta", "E_DX", "Edx-X11"],
-        "jobTitle": "Software developer", "email": "mailto:" + EMAIL, "url": HUB,
+        "jobTitle": "Software developer", "email": "mailto:" + EMAIL, "url": "https://maddie.etworks.xyz/",
         "image": HUB + "logo.png",
         "description": "Maddie, also Matta and E_DX online, is a software developer in Glasgow who builds open-source desktop apps, command-line tools, VRChat world systems and Minecraft server software.",
         "homeLocation": {"@type": "Place", "name": "Glasgow, Scotland"},
@@ -53,16 +58,16 @@ def json_ld(sites):
                        "JavaScript", "Node.js", "GitHub Actions", "open-source software"],
         "mainEntityOfPage": "https://maddie.etworks.xyz/wiki/about.html",
         "address": {"@type": "PostalAddress", "addressLocality": "Glasgow", "addressRegion": "Scotland", "addressCountry": "GB"},
-        "sameAs": [GITHUB, "https://maddie.etworks.xyz/"],
+        "sameAs": [GITHUB, HUB],
     }
     site = {
         "@type": "WebSite", "@id": HUB + "#site", "name": "etworks.xyz", "url": HUB,
         "description": "The software hub and directory of Maddie/Matta (E_DX), a developer in Glasgow.",
-        "author": {"@id": HUB + "#me"}, "publisher": {"@id": HUB + "#me"}, "inLanguage": "en-GB",
+        "author": {"@id": ME}, "publisher": {"@id": ME}, "inLanguage": "en-GB",
     }
     page = {
         "@type": "WebPage", "@id": HUB + "#page", "url": HUB, "name": "etworks.xyz: software by Maddie/Matta (E_DX), Glasgow",
-        "isPartOf": {"@id": HUB + "#site"}, "about": {"@id": HUB + "#me"}, "inLanguage": "en-GB",
+        "isPartOf": {"@id": HUB + "#site"}, "about": {"@id": ME}, "inLanguage": "en-GB",
         "primaryImageOfPage": {"@type": "ImageObject", "url": HUB + "og.jpg", "width": 1200, "height": 630},
         "mainEntity": {"@id": HUB + "#directory"},
     }
@@ -70,13 +75,13 @@ def json_ld(sites):
         "@type": "ItemList", "@id": HUB + "#directory", "name": "Sites on etworks.xyz",
         "itemListElement": [
             {"@type": "ListItem", "position": i + 1,
-             "item": ({"@type": "WebSite", "name": s["name"], "description": s["summary"], "url": url_for(s),
-                       "author": {"@id": HUB + "#me"}} if s["kind"] in ("Portfolio", "VCC listing") else
-                      {"@type": "SoftwareApplication", "name": s["name"], "description": s["summary"], "url": url_for(s),
+             "item": ({"@type": "WebSite", **({"@id": "https://maddie.etworks.xyz/#site"} if s["host"] == "maddie" else {}), "name": s["name"], "description": s["summary"], "url": url_for(s),
+                       "author": {"@id": ME}} if s["kind"] in ("Portfolio", "VCC listing") else
+                      {"@type": "SoftwareApplication", **({"@id": f"https://{s['host']}.etworks.xyz/#app"} if s["live"] else {}), "name": s["name"], "description": s["summary"], "url": url_for(s),
                        "applicationCategory": CATEGORY.get(s["kind"], "DeveloperApplication"),
                        "operatingSystem": OS.get(s["host"], "Windows, macOS, Linux"),
                        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
-                       "author": {"@id": HUB + "#me"}, "sameAs": "https://github.com/" + s["repo"]})}
+                       "author": {"@id": ME}, "sameAs": "https://github.com/" + s["repo"]})}
             for i, s in enumerate(sites)
         ],
     }
