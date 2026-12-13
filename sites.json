@@ -1,5 +1,5 @@
 {
-  "_help": "The etworks.xyz directory. Each site lists its *.etworks.xyz address; set \"live\": true once that address works (DNS + Settings > Pages), then run: python3 tools/build.py. Until then the page links to where the site lives now.",
+  "_help": "The etworks.xyz directory. Each site lists its *.etworks.xyz address; set \"live\": true once that address works (DNS + Settings > Pages), then run: python3 tools/build.py. Optional \"pages\": extra paths on that site (like \"guide.html\") to list in sitemap.xml. Until then the page links to where the site lives now.",
   "sites": [
     {"host": "maddie", "name": "Portfolio and wiki", "kind": "Portfolio",
      "summary": "Who I am, case studies for every project, and the wiki with guides for each one.",
@@ -18,7 +18,7 @@
      "live": true, "now": "https://edx-x11.github.io/E_DX-s-weather-script/", "repo": "Edx-X11/E_DX-s-weather-script"},
     {"host": "rbi", "name": "RBI Archive", "kind": "Command line",
      "summary": "A single-file tool for archiving project folders, searching Minecraft seeds, checking VRChat projects and showing live weather.",
-     "live": true, "now": "https://edx-x11.github.io/rbi/", "repo": "Edx-X11/rbi"},
+     "live": true, "now": "https://edx-x11.github.io/rbi/", "repo": "Edx-X11/rbi", "pages": ["getting-started.html", "guide.html"]},
     {"host": "mc", "name": "EDX Screen Terminal Plus", "kind": "Minecraft",
      "summary": "A web control panel for Minecraft servers that runs from the server folder, with a client mod and a live demo.",
      "live": true, "now": "https://edx-x11.github.io/EDX-Screen-Terminal-Plus/", "repo": "Edx-X11/EDX-Screen-Terminal-Plus"},
@@ -30,7 +30,7 @@
      "live": true, "now": "https://rbicrate.etworks.xyz/", "repo": "Edx-X11/rbicrate"},
     {"host": "mnh", "name": "MNH", "kind": "Discord bot",
      "summary": "A Discord bot and web dashboard for VRChat communities: account linking, levels, roles, moderation and music.",
-     "live": true, "now": "https://github.com/Edx-X11/MNH", "repo": "Edx-X11/MNH"},
+     "live": true, "now": "https://github.com/Edx-X11/MNH", "repo": "Edx-X11/MNH", "pages": ["privacy.html", "terms.html"]},
     {"host": "gromfetch", "name": "Gromfetch", "kind": "Command line",
      "summary": "A tiny system-information tool in C for Linux and Windows: one static binary, no dependencies.",
      "live": true, "now": "https://github.com/Edx-X11/Gromfetch", "repo": "Edx-X11/Gromfetch"},
