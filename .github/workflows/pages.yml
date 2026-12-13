@@ -1,0 +1,50 @@
+name: Pages
+# Publishes etworks.xyz. Runs on every push to main and every hour, so the Updates page lists new releases on its own.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The directory page is up to date
+        run: python3 tools/build.py --check
+      - name: Updates page (every release of every project)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/updates.py --out _site
+      - name: Gather the site
+        run: |
+          cp -r index.html 404.html styles.css contact.js edx-load.css edx-load.js edx-logo.png logo.png favicon.png \
+                robots.txt sitemap.xml CNAME .nojekyll fonts _site/
+          # every local file a page refers to must be there
+          for f in _site/*.html; do
+            grep -oE '(href|src)="/?[a-zA-Z0-9_./-]+\.(css|js|png|woff|xml|html)"' "$f" | sed -E 's/^[a-z]+="\/?//; s/"$//' | sort -u | while read -r ref; do
+              test -f "_site/$ref" || { echo "$f refers to missing $ref"; exit 1; }
+            done
+          done
+          ls -la _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

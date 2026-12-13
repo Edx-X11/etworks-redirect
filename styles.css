@@ -123,3 +123,28 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
   .moon { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------------------------------------------------------------- updates page */
+.latest { padding: 0 0 clamp(1.5rem, 4vw, 2.5rem); }
+.latest h2 { font-size: 1.3rem; margin-bottom: 0.9rem; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips a { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.5rem 0.8rem; border: 1px solid var(--night4); border-radius: 8px;
+  background: var(--night2); text-decoration: none; color: var(--ink); }
+.chips a:hover { border-color: var(--rose); }
+.chips span { font-family: var(--mono); color: var(--clear); font-size: 0.9rem; }
+.months { list-style: none; margin: 0; padding: 0; }
+.month { padding: clamp(1.5rem, 4vw, 2.25rem) 0 0.5rem; border-top: 1px solid var(--night4); }
+.month h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); margin-bottom: 0.75rem; }
+.rel { list-style: none; margin: 0; padding: 0; }
+.rel > li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.25rem; padding: 1rem 0; border-bottom: 1px solid var(--night3); }
+.rel > li:last-child { border-bottom: 0; }
+.rel time { font-family: var(--mono); color: var(--fog); font-size: 0.92rem; padding-top: 0.3rem; }
+.rel h3 { font-size: 1.15rem; margin: 0 0 0.3rem; }
+.rel h3 a { color: var(--bright); text-decoration: none; }
+.rel h3 a:hover { color: var(--rose); text-decoration: underline; }
+.rel p { margin: 0 0 0.4rem; color: var(--dim); }
+.rel-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; font-size: 0.92rem; margin: 0; }
+.rel-links a { color: var(--fog); }
+.pre { margin-left: 0.6rem; font: 600 0.75rem/1 var(--sans); color: var(--alert); border: 1px solid currentColor; border-radius: 999px; padding: 0.2rem 0.5rem; vertical-align: middle; }
+.updates .small { margin-top: 1.5rem; }
+@media (max-width: 40rem) { .rel > li { grid-template-columns: 1fr; gap: 0.25rem; } .rel time { padding: 0; } }
