@@ -21,7 +21,7 @@
      "live": true, "now": "https://edx-x11.github.io/rbi/", "repo": "Edx-X11/rbi", "pages": ["getting-started.html", "guide.html"]},
     {"host": "mc", "name": "EDX Screen Terminal Plus", "kind": "Minecraft",
      "summary": "A web control panel for Minecraft servers that runs from the server folder, with a client mod and a live demo.",
-     "live": true, "now": "https://edx-x11.github.io/EDX-Screen-Terminal-Plus/", "repo": "Edx-X11/EDX-Screen-Terminal-Plus", "pages": ["demo/"]},
+     "live": true, "now": "https://edx-x11.github.io/EDX-Screen-Terminal-Plus/", "repo": "Edx-X11/EDX-Screen-Terminal-Plus"},
     {"host": "rose", "name": "E_DX Rose", "kind": "Theme",
      "summary": "The rose colour theme behind all of these projects, dark or light (Rose Dawn), with ports for terminals, editors, desktops and apps.",
      "live": true, "now": "https://edx-x11.github.io/E_DX-Rose/", "repo": "Edx-X11/E_DX-Rose"},
