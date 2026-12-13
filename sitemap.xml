@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://etworks.xyz/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://etworks.xyz/</loc></url>
   <url><loc>https://etworks.xyz/updates.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://maddie.etworks.xyz/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://quill.etworks.xyz/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://videorbi.etworks.xyz/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://vpm.etworks.xyz/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://weather.etworks.xyz/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://rbi.etworks.xyz/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mc.etworks.xyz/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://rose.etworks.xyz/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://rbicrate.etworks.xyz/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mnh.etworks.xyz/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://gromfetch.etworks.xyz/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://repo.etworks.xyz/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://maddie.etworks.xyz/</loc></url>
+  <url><loc>https://quill.etworks.xyz/</loc></url>
+  <url><loc>https://videorbi.etworks.xyz/</loc></url>
+  <url><loc>https://vpm.etworks.xyz/</loc></url>
+  <url><loc>https://weather.etworks.xyz/</loc></url>
+  <url><loc>https://rbi.etworks.xyz/</loc></url>
+  <url><loc>https://rbi.etworks.xyz/getting-started.html</loc></url>
+  <url><loc>https://rbi.etworks.xyz/guide.html</loc></url>
+  <url><loc>https://mc.etworks.xyz/</loc></url>
+  <url><loc>https://mc.etworks.xyz/demo/</loc></url>
+  <url><loc>https://rose.etworks.xyz/</loc></url>
+  <url><loc>https://rbicrate.etworks.xyz/</loc></url>
+  <url><loc>https://mnh.etworks.xyz/</loc></url>
+  <url><loc>https://mnh.etworks.xyz/privacy.html</loc></url>
+  <url><loc>https://mnh.etworks.xyz/terms.html</loc></url>
+  <url><loc>https://gromfetch.etworks.xyz/</loc></url>
+  <url><loc>https://repo.etworks.xyz/</loc></url>
 </urlset>

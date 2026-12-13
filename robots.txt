@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://etworks.xyz/sitemap.xml
+Sitemap: https://maddie.etworks.xyz/sitemap.xml

@@ -238,19 +238,27 @@ def page(sites):
 
 
 def sitemap(sites):
+    # Every page of every live site, so one sitemap covers the whole etworks.xyz Domain property in Search Console.
+    # Only the Updates page gets a <lastmod>: it is rebuilt every hour, and Google ignores a lastmod that is
+    # always "today" for pages that did not change. Other sites' extra pages come from "pages" in sites.json.
     today = dt.date.today().isoformat()
-    urls = [HUB, HUB + "updates.html"] + [f"https://{s['host']}.etworks.xyz/" for s in sites if s["live"]]
-    body = "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+    urls = [(HUB, None), (HUB + "updates.html", today)]
+    for s in sites:
+        if s["live"]:
+            base = f"https://{s['host']}.etworks.xyz/"
+            urls += [(base, None)] + [(base + path, None) for path in s.get("pages", [])]
+    body = "".join(f"  <url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
 
-ROBOTS = "User-agent: *\nAllow: /\n\nSitemap: https://etworks.xyz/sitemap.xml\n"
+ROBOTS = "User-agent: *\nAllow: /\n\nSitemap: https://etworks.xyz/sitemap.xml\nSitemap: https://maddie.etworks.xyz/sitemap.xml\n"
 
 
 def main():
     sites = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))["sites"]
     for s in sites:
         assert s["host"].isalnum() and s["now"].startswith("https://"), s
+        assert all(not p.startswith("/") and "://" not in p for p in s.get("pages", [])), s
     out = {"index.html": page(sites), "robots.txt": ROBOTS}
     check = "--check" in sys.argv
     stale = []
