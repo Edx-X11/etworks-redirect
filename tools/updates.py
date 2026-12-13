@@ -145,13 +145,15 @@ def page(rels, n_projects):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Updates: every release from etworks.xyz</title>
 <meta name="description" content="Every release of every project by Maddie/Matta (E_DX), newest first: EDX Quill, VideoRBI, RBI Archive, EDX Live Weather, E_DX Rose and more.">
-<meta name="theme-color" content="#160c12">
+<meta name="theme-color" content="#160c12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf4f5" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="{HUB}updates.html">
 <link rel="alternate" type="application/atom+xml" title="etworks.xyz updates" href="{HUB}updates.xml">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/edx-load.css">
 <script src="/edx-load.js"></script>
+<script src="/theme.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="etworks.xyz">
 <meta property="og:title" content="Updates from etworks.xyz">
@@ -160,7 +162,8 @@ def page(rels, n_projects):
 <meta property="og:image" content="{HUB}logo.png">
 </head>
 <body>
-<div class="edx-load" aria-hidden="true"><img src="/edx-logo.png" width="112" height="112" alt=""><p>Updates<span>etworks.xyz</span></p><b><i></i></b></div>
+<div class="edx-load follow-scheme" aria-hidden="true"><img src="/edx-logo.png" width="112" height="112" alt=""><p>Updates<span>etworks.xyz</span></p><b><i></i></b></div>
+<button class="theme-toggle" type="button" hidden aria-label="Switch to the light theme"><svg class="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 <a class="skip" href="#releases">Skip to the releases</a>
 <header class="hero">
   <a href="/"><img class="moon" src="/logo.png" width="96" height="96" alt="etworks.xyz home"></a>

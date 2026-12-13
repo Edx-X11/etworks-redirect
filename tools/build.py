@@ -13,7 +13,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HUB = "https://etworks.xyz/"
 EMAIL = "matt@etworks.xyz"
-ORCID = "https://orcid.org/0009-0005-7074-9329"
 GITHUB = "https://github.com/Edx-X11"
 TOPICS = ["General / Collaboration", "EDX Quill", "VideoRBI / VRChat", "RBI Crate", "Screen Terminal Plus", "Other"]
 
@@ -41,8 +40,7 @@ def json_ld(sites):
         "jobTitle": "Software developer", "email": "mailto:" + EMAIL, "url": HUB,
         "image": HUB + "logo.png",
         "address": {"@type": "PostalAddress", "addressLocality": "Glasgow", "addressRegion": "Scotland", "addressCountry": "GB"},
-        "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0005-7074-9329"},
-        "sameAs": [ORCID, GITHUB, "https://maddie.etworks.xyz/"],
+        "sameAs": [GITHUB, "https://maddie.etworks.xyz/"],
     }
     site = {
         "@type": "WebSite", "@id": HUB + "#site", "name": "etworks.xyz", "url": HUB,
@@ -95,7 +93,8 @@ def page(sites):
 <title>etworks.xyz: software by Maddie/Matta (E_DX), Glasgow</title>
 <meta name="description" content="etworks.xyz is the software hub and directory of Maddie/Matta (E_DX, Edx-X11), a developer in Glasgow: EDX Quill, VideoRBI, RBI Archive, EDX Live Weather, E_DX Rose and more.">
 <meta name="author" content="Maddie/Matta (E_DX)">
-<meta name="theme-color" content="#160c12">
+<meta name="theme-color" content="#160c12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf4f5" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="{HUB}">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/styles.css">
@@ -113,10 +112,12 @@ def page(sites):
 <script src="/contact.js" defer></script>
 <link rel="stylesheet" href="/edx-load.css">
 <script src="/edx-load.js"></script>
+<script src="/theme.js"></script>
 <link rel="alternate" type="application/atom+xml" title="etworks.xyz updates" href="{HUB}updates.xml">
 </head>
 <body>
-<div class="edx-load" aria-hidden="true"><img src="/edx-logo.png" width="112" height="112" alt=""><p>etworks.xyz<span>Maddie/Matta (E_DX)</span></p><b><i></i></b></div>
+<div class="edx-load follow-scheme" aria-hidden="true"><img src="/edx-logo.png" width="112" height="112" alt=""><p>etworks.xyz<span>Maddie/Matta (E_DX)</span></p><b><i></i></b></div>
+<button class="theme-toggle" type="button" hidden aria-label="Switch to the light theme"><svg class="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 <a class="skip" href="#directory">Skip to the directory</a>
 <header class="hero">
   <img class="moon" src="/logo.png" width="96" height="96" alt="The E_DX logo: a blood moon">
@@ -177,7 +178,7 @@ def page(sites):
       <a class="btn ghost" href="mailto:{EMAIL}">Email {EMAIL}</a>
       <button class="btn ghost" type="button" id="copy-email" hidden>Copy email address</button>
     </p>
-    <p class="also">Also on Discord as <b>spano._</b>, <a href="{GITHUB}">GitHub</a> and <a href="{ORCID}">ORCID</a>.</p>
+    <p class="also">Also on Discord as <b>spano._</b> and on <a href="{GITHUB}">GitHub</a>.</p>
   </div>
   <form id="contact-form" class="card" method="post" hidden novalidate>
     <div id="form-status" class="status" role="status" aria-live="polite" hidden></div>
@@ -199,7 +200,7 @@ def page(sites):
 
 <footer class="foot">
   <p>etworks.xyz is run by Maddie/Matta (E_DX) in Glasgow, Scotland.</p>
-  <p class="links"><a href="/updates.html">Updates</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{GITHUB}">GitHub</a><a href="{ORCID}">ORCID</a></p>
+  <p class="links"><a href="/updates.html">Updates</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{GITHUB}">GitHub</a></p>
 </footer>
 </body>
 </html>
