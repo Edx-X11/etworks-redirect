@@ -111,8 +111,12 @@ def page(sites):
 {json_ld(sites)}
 </script>
 <script src="/contact.js" defer></script>
+<link rel="stylesheet" href="/edx-load.css">
+<script src="/edx-load.js"></script>
+<link rel="alternate" type="application/atom+xml" title="etworks.xyz updates" href="{HUB}updates.xml">
 </head>
 <body>
+<div class="edx-load" aria-hidden="true"><img src="/edx-logo.png" width="112" height="112" alt=""><p>etworks.xyz<span>Maddie/Matta (E_DX)</span></p><b><i></i></b></div>
 <a class="skip" href="#directory">Skip to the directory</a>
 <header class="hero">
   <img class="moon" src="/logo.png" width="96" height="96" alt="The E_DX logo: a blood moon">
@@ -122,7 +126,7 @@ def page(sites):
       (E_DX), a developer in Glasgow. Desktop apps, command-line tools and VRChat world systems, all themed in E_DX Rose.
       Every project has its own address below.</p>
     <nav class="quick" aria-label="On this page">
-      <a href="#directory">Directory</a><a href="#contact">Contact</a><a href="https://maddie.etworks.xyz/">Portfolio</a><a href="{GITHUB}">GitHub</a>
+      <a href="#directory">Directory</a><a href="/updates.html">Updates</a><a href="#contact">Contact</a><a href="https://maddie.etworks.xyz/">Portfolio</a><a href="{GITHUB}">GitHub</a>
     </nav>
   </div>
 </header>
@@ -169,7 +173,7 @@ def page(sites):
 
 <footer class="foot">
   <p>etworks.xyz is run by Maddie/Matta (E_DX) in Glasgow, Scotland.</p>
-  <p class="links"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{GITHUB}">GitHub</a><a href="{ORCID}">ORCID</a></p>
+  <p class="links"><a href="/updates.html">Updates</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{GITHUB}">GitHub</a><a href="{ORCID}">ORCID</a></p>
 </footer>
 </body>
 </html>
@@ -178,7 +182,7 @@ def page(sites):
 
 def sitemap(sites):
     today = dt.date.today().isoformat()
-    urls = [HUB] + [f"https://{s['host']}.etworks.xyz/" for s in sites if s["live"]]
+    urls = [HUB, HUB + "updates.html"] + [f"https://{s['host']}.etworks.xyz/" for s in sites if s["live"]]
     body = "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 

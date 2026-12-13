@@ -1,9 +1,11 @@
 # etworks.xyz
 
 The home page of **[etworks.xyz](https://etworks.xyz/)**: the software hub and directory of Maddie/Matta (E_DX), with a
-link to every project's own `*.etworks.xyz` address and a contact form.
+link to every project's own `*.etworks.xyz` address, a contact form, and an [Updates](https://etworks.xyz/updates.html)
+page listing every release of every project.
 
-It's a plain GitHub Pages site served from `main`, so the `CNAME` file sets the domain and GitHub provides HTTPS.
+It's published to GitHub Pages by `.github/workflows/pages.yml`, on every push to `main` and every hour, so new releases
+appear on the Updates page within the hour without anyone touching it.
 
 ## Files
 
@@ -13,6 +15,10 @@ It's a plain GitHub Pages site served from `main`, so the `CNAME` file sets the 
   for search engines. CI (`.github/workflows/check.yml`) fails if they're out of date.
 - `styles.css`, `contact.js`, `fonts/` (Gelasio, Source Sans 3 and Anonymous Pro, SIL Open Font Licence): the page's
   own files. A strict Content-Security-Policy lets the page load nothing else.
+- `tools/updates.py`: writes `updates.html` and an Atom feed, `updates.xml`, from every repository in `sites.json`. It
+  runs in the Pages workflow; run it yourself with `python3 tools/updates.py` to see the page locally.
+- `edx-load.css`, `edx-load.js`, `edx-logo.png`: the E_DX load screen, shown on the first page of a visit (never with
+  reduced motion). It clears itself on a CSS timer, so it can't hold up the page.
 - `worker/`: the Cloudflare Worker behind the contact form. Setup is in [`worker/README.md`](worker/README.md). The form
   stays hidden until you put the Worker's address in `CONTACT_ENDPOINT` at the top of `contact.js`.
 - `404.html`: any other path is sent on to the portfolio, so old links like `etworks.xyz/wiki/edx-quill.html` still open
