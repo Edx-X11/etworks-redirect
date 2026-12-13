@@ -126,12 +126,38 @@ def page(sites):
       (E_DX), a developer in Glasgow. Desktop apps, command-line tools and VRChat world systems, all themed in E_DX Rose.
       Every project has its own address below.</p>
     <nav class="quick" aria-label="On this page">
-      <a href="#directory">Directory</a><a href="/updates.html">Updates</a><a href="#contact">Contact</a><a href="https://maddie.etworks.xyz/">Portfolio</a><a href="{GITHUB}">GitHub</a>
+      <a href="#about">About me</a><a href="#directory">Directory</a><a href="/updates.html">Updates</a><a href="#contact">Contact</a><a href="{GITHUB}">GitHub</a>
     </nav>
   </div>
 </header>
 
 <main>
+<section id="about" class="about" aria-labelledby="about-h">
+  <div class="about-text">
+    <h2 id="about-h">Hi, I'm Maddie</h2>
+    <p class="about-lede">Also Matta, and E_DX online: a developer in Glasgow. I build open-source software around three things
+      I use every day, <b>Linux, VRChat and Minecraft</b>: desktop apps, command-line tools, VRChat world systems, server
+      software and the theme that ties them together.</p>
+    <ul class="values">
+      <li><b>Software that reaches people.</b> Installers for the systems people actually run, checksums for every download,
+        and updates that arrive on their own.</li>
+      <li><b>Tested where it runs.</b> Builds are installed and opened on real Windows, Mac and Linux machines, and the
+        Minecraft mod in a real game, before anything is released.</li>
+      <li><b>Written down.</b> Every project has a README for the person installing it, and the bigger ones have full wikis.</li>
+    </ul>
+  </div>
+  <aside class="portfolio-card" aria-labelledby="pf-h">
+    <p class="pf-addr"><span class="sub">maddie</span>.etworks.xyz</p>
+    <h3 id="pf-h">My portfolio and wiki</h3>
+    <p>Who I am, what I work with, a case study for every project, and how I build, test and ship them.</p>
+    <p class="pf-links">
+      <a class="btn" href="https://maddie.etworks.xyz/">Visit my portfolio</a>
+      <a class="btn ghost" href="https://maddie.etworks.xyz/wiki/about.html">About me</a>
+    </p>
+    <p class="pf-more"><a href="https://maddie.etworks.xyz/wiki/index.html">Case studies</a><a href="https://maddie.etworks.xyz/wiki/shipping.html">How I ship software</a><a href="https://maddie.etworks.xyz/wiki/vrchat.html">Building for VRChat</a></p>
+  </aside>
+</section>
+
 <section id="directory" class="directory" aria-labelledby="dir-h">
   <div class="head">
     <h2 id="dir-h">Directory</h2>

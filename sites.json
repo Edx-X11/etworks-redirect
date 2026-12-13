@@ -8,7 +8,7 @@
      "summary": "A document editor for Windows, macOS and Linux that opens Word files and Google Docs, and exports PDF, HTML and Markdown.",
      "live": true, "now": "https://quill.etworks.xyz/", "repo": "Edx-X11/EDX-Quill"},
     {"host": "videorbi", "name": "VideoRBI", "kind": "VRChat",
-     "summary": "A synced video player for VRChat worlds, with club and event layouts and themes.",
+     "summary": "A synced video player for VRChat worlds, with playlists, queues, livestreams and AudioLink.",
      "live": true, "now": "https://videorbi.etworks.xyz/", "repo": "Edx-X11/VideoRBI"},
     {"host": "vpm", "name": "VRChat packages", "kind": "VCC listing",
      "summary": "One Creator Companion listing for all my VRChat packages: VideoRBI, CommonRBI and EDX Live Weather.",

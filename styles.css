@@ -148,3 +148,23 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
 .pre { margin-left: 0.6rem; font: 600 0.75rem/1 var(--sans); color: var(--alert); border: 1px solid currentColor; border-radius: 999px; padding: 0.2rem 0.5rem; vertical-align: middle; }
 .updates .small { margin-top: 1.5rem; }
 @media (max-width: 40rem) { .rel > li { grid-template-columns: 1fr; gap: 0.25rem; } .rel time { padding: 0; } }
+
+/* ---------------------------------------------------------------- about me */
+.about { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start;
+  padding: clamp(1rem, 3vw, 2rem) 0 clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--night4); padding-top: clamp(2.5rem, 6vw, 4rem); }
+.about h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.8rem); margin-bottom: 0.75rem; }
+.about-lede { font-size: 1.15rem; color: var(--dim); max-width: 40rem; margin: 0 0 1.25rem; }
+.about-lede b { color: var(--ink); }
+.values { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; max-width: 40rem; }
+.values li { color: var(--dim); padding-left: 1.1rem; border-left: 2px solid var(--deep); }
+.values b { color: var(--ink); }
+.portfolio-card { background: radial-gradient(120% 90% at 100% 0%, #3a1c2a 0%, #24131b 55%); border: 1px solid #4a2735; border-radius: 14px;
+  padding: clamp(1.25rem, 3vw, 1.75rem); box-shadow: 0 24px 60px -34px rgba(196, 107, 120, 0.55); }
+.pf-addr { margin: 0 0 0.6rem; font: 400 1rem/1 var(--mono); color: var(--fog); }
+.pf-addr .sub { color: var(--rose); }
+.portfolio-card h3 { font-size: 1.5rem; margin: 0 0 0.5rem; color: var(--bright); }
+.portfolio-card p { color: var(--dim); }
+.pf-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+.pf-more { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.95rem; margin: 0; }
+.pf-more a { color: var(--blush); }
+@media (max-width: 52rem) { .about { grid-template-columns: 1fr; } }
