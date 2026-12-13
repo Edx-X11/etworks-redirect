@@ -30,12 +30,12 @@
      "live": true, "now": "https://github.com/Edx-X11/rbicrate", "repo": "Edx-X11/rbicrate"},
     {"host": "mnh", "name": "MNH", "kind": "Discord bot",
      "summary": "A Discord bot and web dashboard for VRChat communities: account linking, levels, roles, moderation and music.",
-     "live": false, "now": "https://github.com/Edx-X11/MNH", "repo": "Edx-X11/MNH"},
+     "live": true, "now": "https://github.com/Edx-X11/MNH", "repo": "Edx-X11/MNH"},
     {"host": "gromfetch", "name": "Gromfetch", "kind": "Command line",
      "summary": "A tiny system-information tool in C for Linux and Windows: one static binary, no dependencies.",
-     "live": false, "now": "https://github.com/Edx-X11/Gromfetch", "repo": "Edx-X11/Gromfetch"},
+     "live": true, "now": "https://github.com/Edx-X11/Gromfetch", "repo": "Edx-X11/Gromfetch"},
     {"host": "repo", "name": "E_DX's Arch Install Script", "kind": "Linux",
      "summary": "A one-shot Arch Linux installer that detects the hardware and sets up KDE Plasma, gaming, VR and VRChat tools.",
-     "live": false, "now": "https://github.com/Edx-X11/E_DX-s-Arch-install-Script", "repo": "Edx-X11/E_DX-s-Arch-install-Script"}
+     "live": true, "now": "https://github.com/Edx-X11/E_DX-s-Arch-install-Script", "repo": "Edx-X11/E_DX-s-Arch-install-Script"}
   ]
 }
