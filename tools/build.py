@@ -13,7 +13,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HUB = "https://etworks.xyz/"
 EMAIL = "matt@etworks.xyz"
-ORCID = "https://orcid.org/0009-0005-7074-9329"
 GITHUB = "https://github.com/Edx-X11"
 TOPICS = ["General / Collaboration", "EDX Quill", "VideoRBI / VRChat", "RBI Crate", "Screen Terminal Plus", "Other"]
 
@@ -41,8 +40,7 @@ def json_ld(sites):
         "jobTitle": "Software developer", "email": "mailto:" + EMAIL, "url": HUB,
         "image": HUB + "logo.png",
         "address": {"@type": "PostalAddress", "addressLocality": "Glasgow", "addressRegion": "Scotland", "addressCountry": "GB"},
-        "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0005-7074-9329"},
-        "sameAs": [ORCID, GITHUB, "https://maddie.etworks.xyz/"],
+        "sameAs": [GITHUB, "https://maddie.etworks.xyz/"],
     }
     site = {
         "@type": "WebSite", "@id": HUB + "#site", "name": "etworks.xyz", "url": HUB,
@@ -180,7 +178,7 @@ def page(sites):
       <a class="btn ghost" href="mailto:{EMAIL}">Email {EMAIL}</a>
       <button class="btn ghost" type="button" id="copy-email" hidden>Copy email address</button>
     </p>
-    <p class="also">Also on Discord as <b>spano._</b>, <a href="{GITHUB}">GitHub</a> and <a href="{ORCID}">ORCID</a>.</p>
+    <p class="also">Also on Discord as <b>spano._</b> and on <a href="{GITHUB}">GitHub</a>.</p>
   </div>
   <form id="contact-form" class="card" method="post" hidden novalidate>
     <div id="form-status" class="status" role="status" aria-live="polite" hidden></div>
@@ -202,7 +200,7 @@ def page(sites):
 
 <footer class="foot">
   <p>etworks.xyz is run by Maddie/Matta (E_DX) in Glasgow, Scotland.</p>
-  <p class="links"><a href="/updates.html">Updates</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{GITHUB}">GitHub</a><a href="{ORCID}">ORCID</a></p>
+  <p class="links"><a href="/updates.html">Updates</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{GITHUB}">GitHub</a></p>
 </footer>
 </body>
 </html>
