@@ -13,6 +13,8 @@ appear on the Updates page within the hour without anyone touching it.
   address works, then run `python3 tools/build.py` and commit. Until then the page links to where the site lives today.
 - `tools/build.py`: writes `index.html`, `sitemap.xml` and `robots.txt` from `sites.json`, including the schema.org data
   for search engines. CI (`.github/workflows/check.yml`) fails if they're out of date.
+- `theme.js`: the sun/moon button, switching between E_DX Rose (dark) and Rose Dawn (light); follows the browser until the
+  visitor picks, and remembers the choice. `styles.css` holds both palettes.
 - `styles.css`, `contact.js`, `fonts/` (Gelasio, Source Sans 3 and Anonymous Pro, SIL Open Font Licence): the page's
   own files. A strict Content-Security-Policy lets the page load nothing else.
 - `tools/updates.py`: writes `updates.html` and an Atom feed, `updates.xml`, from every repository in `sites.json`. It
