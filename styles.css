@@ -76,6 +76,7 @@ main { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }
 .kind { color: var(--fog); }
 .src { color: var(--fog); }
 .src:hover { color: var(--bright); }
+.foot .copy { margin-top: 0.8rem; font-size: 0.85rem; }
 
 /* ---------------------------------------------------------------- contact */
 .contact { display: grid; grid-template-columns: 1fr minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start;

@@ -224,6 +224,7 @@ def page(rels, n_projects):
 <footer class="foot">
   <p>etworks.xyz is run by Maddie/Matta (E_DX) in Glasgow, Scotland.</p>
   <p class="links"><a href="/">All projects</a><a href="/updates.xml">Atom feed</a><a href="mailto:matt@etworks.xyz">matt@etworks.xyz</a><a href="https://github.com/Edx-X11">GitHub</a></p>
+  <p class="copy">© 2026 <a href="https://maddie.etworks.xyz/">Maddie/Matta (E_DX)</a>. Each project's code is under the licence in its repository.</p>
 </footer>
 </body>
 </html>
