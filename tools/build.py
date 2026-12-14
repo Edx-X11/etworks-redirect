@@ -255,11 +255,16 @@ def sitemap(sites):
         if s["live"]:
             base = f"https://{s['host']}.etworks.xyz/"
             urls += [(base, None)] + [(base + path, None) for path in s.get("pages", [])]
+            # a project's other etworks.xyz sites (MNH's dashboard), with the pages listed on the link
+            for link in s.get("links", []):
+                if link.get("pages") is not None and link["url"].startswith("https://") and link["url"].split("/")[2].endswith(".etworks.xyz"):
+                    urls += [(link["url"], None)] + [(link["url"] + path, None) for path in link["pages"]]
     body = "".join(f"  <url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
 
-ROBOTS = "User-agent: *\nAllow: /\n\nSitemap: https://etworks.xyz/sitemap.xml\nSitemap: https://maddie.etworks.xyz/sitemap.xml\n"
+ROBOTS = ("User-agent: *\nAllow: /\n\nSitemap: https://etworks.xyz/sitemap.xml\nSitemap: https://maddie.etworks.xyz/sitemap.xml\n"
+          "Sitemap: https://dash.mnh.etworks.xyz/sitemap.xml\n")
 
 
 def main():
@@ -267,6 +272,7 @@ def main():
     for s in sites:
         assert s["host"].isalnum() and s["now"].startswith("https://"), s
         assert all(not p.startswith("/") and "://" not in p for p in s.get("pages", [])), s
+        assert all(not p.startswith("/") and "://" not in p for l in s.get("links", []) for p in l.get("pages", [])), s
     out = {"index.html": page(sites), "robots.txt": ROBOTS}
     check = "--check" in sys.argv
     stale = []
