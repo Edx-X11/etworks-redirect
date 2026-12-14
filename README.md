@@ -1,4 +1,15 @@
-# etworks.xyz
+<p align="center"><img src="logo.png" alt="etworks.xyz logo" width="96"></p>
+
+<h1 align="center">etworks.xyz</h1>
+
+<p align="center">The software hub of Maddie/Matta (E_DX): every project, its own <code>*.etworks.xyz</code> site, and every release in one place.<br>Themed with <a href="https://github.com/Edx-X11/E_DX-Rose">E_DX Rose</a>.</p>
+
+<p align="center">
+<a href="https://github.com/Edx-X11/etworks.xyz/actions/workflows/check.yml"><img alt="Check" src="https://img.shields.io/github/actions/workflow/status/Edx-X11/etworks.xyz/check.yml?branch=main&style=for-the-badge&labelColor=160c12&color=8fd6a5&label=check"></a>
+<a href="https://etworks.xyz/"><img alt="Website" src="https://img.shields.io/badge/website-etworks.xyz-e7a3ad?style=for-the-badge&labelColor=160c12"></a>
+<a href="https://etworks.xyz/updates.html"><img alt="Updates" src="https://img.shields.io/badge/updates-every%20release-b9a0f0?style=for-the-badge&labelColor=160c12"></a>
+<a href="https://github.com/Edx-X11/etworks.xyz/wiki"><img alt="Wiki" src="https://img.shields.io/badge/wiki-read%20me-f3c1c9?style=for-the-badge&labelColor=160c12"></a>
+</p>
 
 The home page of **[etworks.xyz](https://etworks.xyz/)**: the software hub and directory of Maddie/Matta (E_DX), with a
 link to every project's own `*.etworks.xyz` address, a contact form, and an [Updates](https://etworks.xyz/updates.html)
