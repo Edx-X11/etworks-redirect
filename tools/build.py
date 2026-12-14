@@ -35,10 +35,13 @@ def shown_host(site):
 
 CATEGORY = {"Desktop app": "BusinessApplication", "VRChat": "MultimediaApplication", "VRChat and apps": "UtilitiesApplication",
             "Command line": "DeveloperApplication", "Minecraft": "GameApplication", "Theme": "DesignApplication",
-            "File format": "UtilitiesApplication", "Discord bot": "CommunicationApplication", "Linux": "DeveloperApplication"}
+            "File format": "UtilitiesApplication", "Discord bot": "CommunicationApplication", "Linux": "DeveloperApplication",
+            "Web app": "UtilitiesApplication", "Game": "GameApplication"}
 OS = {"quill": "Windows, macOS, Linux", "videorbi": "VRChat (Unity)", "weather": "VRChat (Unity), Windows, Linux, Chrome, Firefox",
       "rbi": "Windows, macOS, Linux", "mc": "Windows, Linux, OpenBSD; Minecraft", "rose": "Windows, macOS, Linux",
-      "rbicrate": "Windows, macOS, Linux", "mnh": "Linux (Docker)", "gromfetch": "Linux, Windows", "repo": "Arch Linux"}
+      "rbicrate": "Windows, macOS, Linux", "mnh": "Linux (Docker)", "gromfetch": "Linux, Windows", "repo": "Arch Linux",
+      "seeds": "Web, Java 21; VRChat (Unity)", "days": "Web, Python 3.10+; VRChat (Unity)",
+      "guess": "Web, Python 3.10+; VRChat (Unity)", "arcade": "Web, Python 3.10+; VRChat (Unity)"}
 
 
 # One person record for every etworks.xyz site, defined on the portfolio's profile page, and one id per project app
