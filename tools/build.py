@@ -97,13 +97,15 @@ def directory(sites):
             addr = f'<span class="sub">{esc(s["host"])}</span><span class="apex">.etworks.xyz</span>'
         else:
             addr = f'<span class="elsewhere">{esc(host)}</span>'
+        # Optional extra links shown beside Source, e.g. a live app: "links": [{"label": "Dashboard", "url": "https://..."}]
+        extra = "".join(f'<a class="src" href="{esc(l["url"])}">{esc(l["label"])}</a>' for l in s.get("links", []))
         rows.append(f"""    <li class="row">
       <a class="addr" href="{esc(here)}">{addr}</a>
       <div class="what">
         <h3><a href="{esc(here)}">{esc(s["name"])}</a></h3>
         <p>{esc(s["summary"])}</p>
       </div>
-      <div class="meta"><span class="kind">{esc(s["kind"])}</span><a class="src" href="https://github.com/{esc(s["repo"])}">Source</a></div>
+      <div class="meta"><span class="kind">{esc(s["kind"])}</span>{extra}<a class="src" href="https://github.com/{esc(s["repo"])}">Source</a></div>
     </li>""")
     return "\n".join(rows)
 
@@ -236,6 +238,7 @@ def page(sites):
 <footer class="foot">
   <p>etworks.xyz is run by Maddie/Matta (E_DX) in Glasgow, Scotland.</p>
   <p class="links"><a href="/updates.html">Updates</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{GITHUB}">GitHub</a></p>
+  <p class="copy">© 2026 <a href="https://maddie.etworks.xyz/">Maddie/Matta (E_DX)</a>. Each project's code is under the licence in its repository.</p>
 </footer>
 </body>
 </html>
