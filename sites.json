@@ -35,6 +35,7 @@
     {"host": "seeds", "name": "RBI Seedgen", "kind": "Minecraft",
      "summary": "Minecraft seeds from any text and a seed of the day with a free API, plus ten VRChat packages: Udon Core, Studio, Atmos weather and day-night, BaaBucks, Punked, Weathered, Blocks & Cel, World Kit, World Tools and the Seed Board.",
      "live": true, "now": "https://edx-x11.github.io/RBI-Seedgen/", "repo": "Edx-X11/RBI-Seedgen"},
+    {"host": "unx", "name": "RBI UnX WorldTools", "kind": "VRChat", "summary": "Retro rooms and rainy cities for VRChat worlds, made for the Rainy Tower flat: CRTs that play the video, a lava lamp, a fish tank, rainy window glass and more.", "live": true, "now": "https://unx.etworks.xyz/", "repo": "Edx-X11/RBI-UnX-WorldTools"},
     {"host": "days", "name": "EDX Days", "kind": "Web app",
      "summary": "Type a date the way you'd say it and count the days around it, with a days command and a VRChat Days Board with seasonal switches.",
      "live": true, "now": "https://edx-x11.github.io/EDX-Days/", "repo": "Edx-X11/EDX-Days"},
