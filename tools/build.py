@@ -39,7 +39,7 @@ CATEGORY = {"Desktop app": "BusinessApplication", "VRChat": "MultimediaApplicati
             "Web app": "UtilitiesApplication", "Game": "GameApplication"}
 OS = {"quill": "Windows, macOS, Linux", "videorbi": "VRChat (Unity)", "weather": "VRChat (Unity), Windows, Linux, Chrome, Firefox",
       "rbi": "Windows, macOS, Linux", "mc": "Windows, Linux, OpenBSD; Minecraft", "rose": "Windows, macOS, Linux",
-      "rbicrate": "Windows, macOS, Linux", "mnh": "Linux (Docker)", "gromfetch": "Linux, Windows", "repo": "Arch Linux",
+      "rbicrate": "Windows, macOS, Linux", "script": "Linux, Windows, macOS (Java 21)", "mnh": "Linux (Docker)", "gromfetch": "Linux, Windows", "repo": "Arch Linux",
       "seeds": "Web, Java 21; VRChat (Unity)", "days": "Web, Python 3.10+; VRChat (Unity)",
       "guess": "Web, Python 3.10+; VRChat (Unity)", "arcade": "Web, Python 3.10+; VRChat (Unity)"}
 
